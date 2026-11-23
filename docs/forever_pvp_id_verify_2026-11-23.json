@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-23",
+  "note": "Canonical copy for git (docs/_*.json is gitignored).",
+  "client_data": "tools/cache/wago/ItemSparse_1.60.1.70790.csv",
+  "spyglass": "tools/_external_data_2026-11-22/WoW-Spyglass/Spyglass/db/generated/pvp/darkspear_islands.lua",
+  "policy": "Keep ForeverDB name-match origin documented; verify IDs against Forever client ItemSparse; Spyglass MIT as secondary Forever evidence when Sparse lacks row; do not remove categories",
+  "Darkspear_complete": {
+    "file": "Data/PvP/Forever_Darkspear_complete.lua",
+    "ids": [
+      {"id": 4132, "itemsparse": "Darkspear Armsplints", "spyglass_ds": false},
+      {"id": 4133, "itemsparse": "Darkspear Cuffs", "spyglass_ds": false},
+      {"id": 4136, "itemsparse": "Darkspear Boots", "spyglass_ds": false},
+      {"id": 4137, "itemsparse": "Darkspear Shoes", "spyglass_ds": false},
+      {"id": 18146, "itemsparse": "Darkspear Troll Mojo", "spyglass_ds": false},
+      {"id": 20495, "itemsparse": "Darkspear Gumdrop", "spyglass_ds": false},
+      {"id": 272059, "itemsparse": "Darkspear Voodoo Seal", "spyglass_ds": "Friendly Horde"},
+      {"id": 272061, "itemsparse": "Darkspear Voodoo Seal", "spyglass_ds": "Friendly Horde"},
+      {"id": 272063, "itemsparse": null, "spyglass_ds": "Honored Horde – Darkspear Raider's Cloak"},
+      {"id": 272068, "itemsparse": "Darkspear Signet", "spyglass_ds": "Honored Horde"},
+      {"id": 272069, "itemsparse": "Darkspear Signet", "spyglass_ds": "Honored Horde"},
+      {"id": 272070, "itemsparse": "Darkspear Signet", "spyglass_ds": "Honored Horde"},
+      {"id": 272071, "itemsparse": "Darkspear Signet", "spyglass_ds": "Honored Horde"}
+    ],
+    "summary": {"total": 13, "in_itemsparse": 12, "sparse_missing_but_spyglass": 1, "unverified": 0}
+  },
+  "Theramore_complete": {
+    "file": "Data/PvP/Forever_Theramore_complete.lua",
+    "ids": [
+      {"id": 5078, "itemsparse": "Theramore Medal", "spyglass_ds": false},
+      {"id": 5896, "itemsparse": "Theramore Guard Medallion UNUSED", "spyglass_ds": false},
+      {"id": 271908, "itemsparse": "Theramore Signet", "spyglass_ds": "Honored Alliance"},
+      {"id": 271909, "itemsparse": "Theramore Signet", "spyglass_ds": "Honored Alliance"},
+      {"id": 271910, "itemsparse": "Theramore Signet", "spyglass_ds": "Honored Alliance"},
+      {"id": 271940, "itemsparse": "Theramore Gauntlets", "spyglass_ds": true},
+      {"id": 271941, "itemsparse": "Theramore Gauntlets", "spyglass_ds": true},
+      {"id": 271945, "itemsparse": "Theramore Handwraps", "spyglass_ds": true},
+      {"id": 271946, "itemsparse": "Theramore Handwraps", "spyglass_ds": true},
+      {"id": 271948, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Gloves"},
+      {"id": 271949, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Gloves"},
+      {"id": 271950, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Handguards"},
+      {"id": 271951, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Handguards"},
+      {"id": 271953, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Shoulderpads"},
+      {"id": 271954, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Shoulders"},
+      {"id": 271955, "itemsparse": "Theramore Pauldrons", "spyglass_ds": true},
+      {"id": 271956, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Epaulets"},
+      {"id": 271957, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Mantle"},
+      {"id": 271959, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Spaulders"},
+      {"id": 272957, "itemsparse": null, "spyglass_ds": "Exalted Alliance – Theramore Shoulderguards"},
+      {"id": 279825, "itemsparse": null, "spyglass_ds": false, "note": "Not in ItemSparse; not in Spyglass darkspear_islands; present in Data/Dungeons/TheAlcazPrison*_spyglass_v3fix.lua as confirmed dungeon loot – Theramore vendor assignment unverified; kept, status remains unconfirmed"}
+    ],
+    "summary": {"total": 21, "in_itemsparse": 10, "sparse_missing_but_spyglass": 10, "unverified_open": 1}
+  }
+}
