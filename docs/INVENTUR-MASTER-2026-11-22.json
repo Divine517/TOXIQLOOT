@@ -1,0 +1,827 @@
+{
+  "tocModules": 139,
+  "areas": {
+    "Dungeons": {
+      "modules": 34,
+      "itemRows": 2217,
+      "uniqueItems": 1764,
+      "emptyGroups": 1,
+      "files": [
+        {
+          "file": "Data/Dungeons/BlackfathomDeeps.lua",
+          "itemRows": 89,
+          "uniqueItems": 63,
+          "groupsApprox": 9,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/BlackrockDepths.lua",
+          "itemRows": 207,
+          "uniqueItems": 199,
+          "groupsApprox": 31,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/DireMaulEast_complete.lua",
+          "itemRows": 61,
+          "uniqueItems": 58,
+          "groupsApprox": 8,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/DireMaulNorth_complete.lua",
+          "itemRows": 121,
+          "uniqueItems": 94,
+          "groupsApprox": 11,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/DireMaulWest_complete.lua",
+          "itemRows": 72,
+          "uniqueItems": 69,
+          "groupsApprox": 11,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/ExcavationSiteWetlands.lua",
+          "itemRows": 12,
+          "uniqueItems": 12,
+          "groupsApprox": 3,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/Gnomeregan.lua",
+          "itemRows": 53,
+          "uniqueItems": 53,
+          "groupsApprox": 8,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/LowerBlackrockSpire.lua",
+          "itemRows": 101,
+          "uniqueItems": 101,
+          "groupsApprox": 18,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/Maraudon.lua",
+          "itemRows": 40,
+          "uniqueItems": 40,
+          "groupsApprox": 15,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/Ragefire.lua",
+          "itemRows": 24,
+          "uniqueItems": 22,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/RazorfenDowns.lua",
+          "itemRows": 36,
+          "uniqueItems": 36,
+          "groupsApprox": 9,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/RazorfenKraul.lua",
+          "itemRows": 58,
+          "uniqueItems": 47,
+          "groupsApprox": 10,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/ScarletMonasteryArmory_complete.lua",
+          "itemRows": 28,
+          "uniqueItems": 28,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/ScarletMonasteryCathedral_complete.lua",
+          "itemRows": 36,
+          "uniqueItems": 36,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/ScarletMonasteryGraveyard_complete.lua",
+          "itemRows": 59,
+          "uniqueItems": 56,
+          "groupsApprox": 8,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/ScarletMonasteryLibrary_complete.lua",
+          "itemRows": 33,
+          "uniqueItems": 33,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/Scholomance_complete.lua",
+          "itemRows": 282,
+          "uniqueItems": 143,
+          "groupsApprox": 18,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/ShadowfangKeep.lua",
+          "itemRows": 84,
+          "uniqueItems": 83,
+          "groupsApprox": 16,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/ShapersTerrace.lua",
+          "itemRows": 26,
+          "uniqueItems": 25,
+          "groupsApprox": 11,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/Stratholme_complete.lua",
+          "itemRows": 184,
+          "uniqueItems": 182,
+          "groupsApprox": 24,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheAlcazPrison.lua",
+          "itemRows": 27,
+          "uniqueItems": 25,
+          "groupsApprox": 11,
+          "emptyGroups": 1
+        },
+        {
+          "file": "Data/Dungeons/TheBlackmawHold.lua",
+          "itemRows": 30,
+          "uniqueItems": 30,
+          "groupsApprox": 11,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheCityOfDalaran.lua",
+          "itemRows": 27,
+          "uniqueItems": 27,
+          "groupsApprox": 9,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheDeadmines_complete.lua",
+          "itemRows": 71,
+          "uniqueItems": 62,
+          "groupsApprox": 11,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheDrownedCity.lua",
+          "itemRows": 17,
+          "uniqueItems": 17,
+          "groupsApprox": 7,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheHallOfThanes.lua",
+          "itemRows": 12,
+          "uniqueItems": 12,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheKrolDokStronghold.lua",
+          "itemRows": 26,
+          "uniqueItems": 26,
+          "groupsApprox": 9,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheRuinsOfLordaeron.lua",
+          "itemRows": 20,
+          "uniqueItems": 20,
+          "groupsApprox": 7,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheStockade.lua",
+          "itemRows": 46,
+          "uniqueItems": 40,
+          "groupsApprox": 7,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/TheTempleOfAtal'Hakkar.lua",
+          "itemRows": 87,
+          "uniqueItems": 63,
+          "groupsApprox": 12,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/Uldaman.lua",
+          "itemRows": 60,
+          "uniqueItems": 60,
+          "groupsApprox": 15,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/UpperBlackrockSpire.lua",
+          "itemRows": 97,
+          "uniqueItems": 97,
+          "groupsApprox": 11,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/WailingCaverns.lua",
+          "itemRows": 32,
+          "uniqueItems": 31,
+          "groupsApprox": 10,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Dungeons/Zul'Farrak.lua",
+          "itemRows": 59,
+          "uniqueItems": 58,
+          "groupsApprox": 14,
+          "emptyGroups": 0
+        }
+      ]
+    },
+    "Raids": {
+      "modules": 10,
+      "itemRows": 1434,
+      "uniqueItems": 981,
+      "emptyGroups": 22,
+      "files": [
+        {
+          "file": "Data/Raids/BarrowDeepsRaid.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 8,
+          "emptyGroups": 8
+        },
+        {
+          "file": "Data/Raids/BlackwingLair.lua",
+          "itemRows": 242,
+          "uniqueItems": 158,
+          "groupsApprox": 10,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Raids/MoltenCore.lua",
+          "itemRows": 296,
+          "uniqueItems": 160,
+          "groupsApprox": 13,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Raids/MountHyjal.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 13,
+          "emptyGroups": 13
+        },
+        {
+          "file": "Data/Raids/Naxxramas.lua",
+          "itemRows": 280,
+          "uniqueItems": 223,
+          "groupsApprox": 17,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Raids/Onyxia.lua",
+          "itemRows": 25,
+          "uniqueItems": 25,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Raids/OnyxiasLairNew.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 1,
+          "emptyGroups": 1
+        },
+        {
+          "file": "Data/Raids/TheRuinsofAhnQiraj.lua",
+          "itemRows": 180,
+          "uniqueItems": 146,
+          "groupsApprox": 11,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Raids/TheTempleofAhnQiraj.lua",
+          "itemRows": 195,
+          "uniqueItems": 179,
+          "groupsApprox": 13,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Raids/Zul'Gurub.lua",
+          "itemRows": 216,
+          "uniqueItems": 160,
+          "groupsApprox": 18,
+          "emptyGroups": 0
+        }
+      ]
+    },
+    "Crafting": {
+      "modules": 13,
+      "itemRows": 67,
+      "uniqueItems": 67,
+      "emptyGroups": 0,
+      "files": [
+        {
+          "file": "Data/Crafting/Alchemy_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 9,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Blacksmithing_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 17,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Cooking_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Enchanting_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 19,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Engineering_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 8,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/FirstAid_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 3,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Fishing_complete.lua",
+          "itemRows": 35,
+          "uniqueItems": 35,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Herbalism_complete.lua",
+          "itemRows": 32,
+          "uniqueItems": 32,
+          "groupsApprox": 5,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Leatherworking_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 13,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Mining_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/RoguePoisons_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Skinning_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Crafting/Tailoring_complete.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 13,
+          "emptyGroups": 0
+        }
+      ]
+    },
+    "PvP": {
+      "modules": 14,
+      "itemRows": 1188,
+      "uniqueItems": 1153,
+      "emptyGroups": 0,
+      "files": [
+        {
+          "file": "Data/PvP/AlteracValley.lua",
+          "itemRows": 50,
+          "uniqueItems": 50,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/ArathiBasin.lua",
+          "itemRows": 138,
+          "uniqueItems": 138,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/Armor.lua",
+          "itemRows": 36,
+          "uniqueItems": 36,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/ClassSets.lua",
+          "itemRows": 192,
+          "uniqueItems": 192,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/Forever_Darkspear_complete.lua",
+          "itemRows": 13,
+          "uniqueItems": 13,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/Forever_Theramore_complete.lua",
+          "itemRows": 21,
+          "uniqueItems": 21,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/ForeverArmor_complete.lua",
+          "itemRows": 514,
+          "uniqueItems": 487,
+          "groupsApprox": 18,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/ForeverInsignia.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 0,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/ForeverMounts.lua",
+          "itemRows": 0,
+          "uniqueItems": 0,
+          "groupsApprox": 0,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/ForeverWeapons_complete.lua",
+          "itemRows": 36,
+          "uniqueItems": 36,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/Insignia.lua",
+          "itemRows": 16,
+          "uniqueItems": 16,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/PvPMounts.lua",
+          "itemRows": 10,
+          "uniqueItems": 10,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/WarsongGulch.lua",
+          "itemRows": 120,
+          "uniqueItems": 120,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/PvP/Weapons.lua",
+          "itemRows": 42,
+          "uniqueItems": 42,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        }
+      ]
+    },
+    "Factions": {
+      "modules": 9,
+      "itemRows": 162,
+      "uniqueItems": 156,
+      "emptyGroups": 0,
+      "files": [
+        {
+          "file": "Data/Factions/ArgentDawn.lua",
+          "itemRows": 27,
+          "uniqueItems": 21,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/BloodsailBuccaneers.lua",
+          "itemRows": 4,
+          "uniqueItems": 4,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/BroodOfNozdormu.lua",
+          "itemRows": 15,
+          "uniqueItems": 15,
+          "groupsApprox": 5,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/CenarionCircle.lua",
+          "itemRows": 37,
+          "uniqueItems": 37,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/HydraxianWaterlords.lua",
+          "itemRows": 6,
+          "uniqueItems": 6,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/ThoriumBrotherhood.lua",
+          "itemRows": 29,
+          "uniqueItems": 29,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/Timbermaw.lua",
+          "itemRows": 14,
+          "uniqueItems": 14,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/WintersaberTrainers.lua",
+          "itemRows": 1,
+          "uniqueItems": 1,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Factions/ZandalarTribe.lua",
+          "itemRows": 29,
+          "uniqueItems": 29,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        }
+      ]
+    },
+    "Collections": {
+      "modules": 27,
+      "itemRows": 1235,
+      "uniqueItems": 1166,
+      "emptyGroups": 0,
+      "files": [
+        {
+          "file": "Data/Collections/AQOpening.lua",
+          "itemRows": 17,
+          "uniqueItems": 17,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/AQSets.lua",
+          "itemRows": 72,
+          "uniqueItems": 72,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/ChildrensWeek.lua",
+          "itemRows": 4,
+          "uniqueItems": 4,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Companions.lua",
+          "itemRows": 54,
+          "uniqueItems": 53,
+          "groupsApprox": 6,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Darkmoon.lua",
+          "itemRows": 15,
+          "uniqueItems": 15,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/DungeonSets.lua",
+          "itemRows": 144,
+          "uniqueItems": 144,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/ElementalInvasions.lua",
+          "itemRows": 10,
+          "uniqueItems": 10,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/FishingExtravaganza.lua",
+          "itemRows": 9,
+          "uniqueItems": 9,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/GurubashiArena.lua",
+          "itemRows": 5,
+          "uniqueItems": 5,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Halloween.lua",
+          "itemRows": 32,
+          "uniqueItems": 32,
+          "groupsApprox": 3,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/HarvestFestival.lua",
+          "itemRows": 7,
+          "uniqueItems": 7,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Keys.lua",
+          "itemRows": 27,
+          "uniqueItems": 27,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Legendarys.lua",
+          "itemRows": 22,
+          "uniqueItems": 22,
+          "groupsApprox": 3,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/LunarFestival.lua",
+          "itemRows": 39,
+          "uniqueItems": 39,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/MidsummerFestival.lua",
+          "itemRows": 10,
+          "uniqueItems": 10,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/MiscSets.lua",
+          "itemRows": 122,
+          "uniqueItems": 122,
+          "groupsApprox": 5,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Mounts.lua",
+          "itemRows": 60,
+          "uniqueItems": 60,
+          "groupsApprox": 6,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Noblegarden.lua",
+          "itemRows": 6,
+          "uniqueItems": 6,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/ScourgeInvasion.lua",
+          "itemRows": 35,
+          "uniqueItems": 35,
+          "groupsApprox": 7,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/SilithusAbyssal.lua",
+          "itemRows": 39,
+          "uniqueItems": 39,
+          "groupsApprox": 3,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Tabards.lua",
+          "itemRows": 37,
+          "uniqueItems": 37,
+          "groupsApprox": 6,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/TarnishedUndermineReal.lua",
+          "itemRows": 36,
+          "uniqueItems": 36,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/TierSets.lua",
+          "itemRows": 270,
+          "uniqueItems": 270,
+          "groupsApprox": 4,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/Valentineday.lua",
+          "itemRows": 17,
+          "uniqueItems": 17,
+          "groupsApprox": 1,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/WinterVeil.lua",
+          "itemRows": 36,
+          "uniqueItems": 36,
+          "groupsApprox": 6,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/WorldEpics.lua",
+          "itemRows": 53,
+          "uniqueItems": 53,
+          "groupsApprox": 5,
+          "emptyGroups": 0
+        },
+        {
+          "file": "Data/Collections/ZGSets.lua",
+          "itemRows": 57,
+          "uniqueItems": 57,
+          "groupsApprox": 2,
+          "emptyGroups": 0
+        }
+      ]
+    },
+    "World": {
+      "modules": 1,
+      "itemRows": 125,
+      "uniqueItems": 62,
+      "emptyGroups": 0,
+      "files": [
+        {
+          "file": "Data/World/WorldBosses.lua",
+          "itemRows": 125,
+          "uniqueItems": 62,
+          "groupsApprox": 6,
+          "emptyGroups": 0
+        }
+      ]
+    }
+  },
+  "everloot": {
+    "present": true,
+    "itemsWithRates": 0,
+    "sourceRows": 0
+  },
+  "emptyRaids": [
+    "Data/Raids/BarrowDeepsRaid.lua",
+    "Data/Raids/MountHyjal.lua",
+    "Data/Raids/OnyxiasLairNew.lua"
+  ]
+}

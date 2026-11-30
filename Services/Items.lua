@@ -49,20 +49,23 @@ function ns:ItemQuality(itemId)
 end
 
 function ns:ItemLink(itemId)
+  -- Authentic GetItemInfo link only — no synthetic chat hyperlinks.
+  -- (Forged item::::::::80::::::: links vanish on Enter; see Items_ChatLink.lua.)
   itemId = tonumber(itemId)
   if not itemId then return nil end
   local _, link = GetItemInfo(itemId)
-  if link then return link end
+  if type(link) == "string" and link:find("|Hitem:", 1, true) then
+    return link
+  end
   self:RequestItem(itemId)
-  local q = self:ItemQuality(itemId)
-  local hex = (ns.QUALITY_HEX and ns.QUALITY_HEX[q]) or "|cffffffff"
-  return string.format("%s|Hitem:%d::::::::80:::::::|h[%s]|h|r", hex, itemId, self:ItemName(itemId))
+  return nil
 end
 
 function ns:ItemMeta(itemId)
   itemId = tonumber(itemId)
   if not itemId then return nil end
-  local name, _, quality, ilvl, _, _, _, _, equipLoc, _, _, classId, subClassId = GetItemInfo(itemId)
+  -- GetItemInfo: 4=itemLevel, 5=RequiredLevel (equip). Never confuse the two.
+  local name, _, quality, ilvl, reqLevel, _, _, _, equipLoc, _, _, classId, subClassId = GetItemInfo(itemId)
   if not name then
     self:RequestItem(itemId)
     return nil
@@ -71,6 +74,7 @@ function ns:ItemMeta(itemId)
     name = name,
     quality = quality,
     ilvl = ilvl,
+    reqLevel = tonumber(reqLevel) or 0,
     equipLoc = equipLoc,
     classId = classId,
     subClassId = subClassId,

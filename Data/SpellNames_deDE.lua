@@ -1,7 +1,23 @@
 --[[ German spell display names (Wago SpellName deDE, Forever build). ]]
 -- build 1.60.1.71037
 local _, ns = ...
-ns.SpellNames_deDE = ns.SpellNames_deDE or {}
+ns.SpellNames_deDE = ns.SpellNames_deDE or {
+  -- merged from SpellName_deDE 1.60.1.71037 (effects/specs gaps)
+  [3421] = "Verkrüppelndes Gift II",
+  [9787] = "Waffenschmied",
+  [9788] = "Rüstungsschmied",
+  [10656] = "Drachenlederverarbeitung",
+  [10658] = "Elementarlederverarbeitung",
+  [10660] = "Stammeslederverarbeitung",
+  [17039] = "Schwertschmiedemeister",
+  [17040] = "Hammerschmiedemeister",
+  [17041] = "Axtschmiedemeister",
+  [439500] = "Zähes Gift",
+  [439503] = "Atrophisches Gift",
+  [439505] = "Betäubendes Gift",
+  [458822] = "Okkultes Gift I",
+  [1214168] = "Okkultes Gift II",
+}
 local N = ns.SpellNames_deDE
 N[818] = "Einfaches Lagerfeuer"
 N[2149] = "Handgenähte Lederstiefel"

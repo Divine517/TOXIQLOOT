@@ -37,8 +37,6 @@ R:Add({
       status = "confirmed",
       items = {
         { itemId = 3864, status = "confirmed" },
-        { itemId = 20, status = "confirmed" },
-        { itemId = 19, status = "confirmed" },
         { itemId = 6341, status = "confirmed" },
         { itemId = 932, status = "confirmed" },
         { itemId = 251341, status = "confirmed" },
@@ -236,17 +234,7 @@ R:Add({
       name = "Apothecary Hummel <Crown Chemical Co.>",
       status = "confirmed",
       items = {
-        { itemId = 51804, status = "confirmed" },
-        { itemId = 51805, status = "confirmed" },
-        { itemId = 51806, status = "confirmed" },
-        { itemId = 51807, status = "confirmed" },
-        { itemId = 51808, status = "confirmed" },
-        { itemId = 49641, status = "confirmed" },
         { itemId = 49715, status = "confirmed" },
-        { itemId = 50250, status = "confirmed" },
-        { itemId = 50446, status = "confirmed" },
-        { itemId = 50471, status = "confirmed" },
-        { itemId = 50741, status = "confirmed" },
       },
     },
     {

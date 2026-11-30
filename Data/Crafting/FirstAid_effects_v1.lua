@@ -1,7 +1,9 @@
---[[ TOXIQLOOT Erste Hilfe – Forever SpellEffect categories via Spyglass (MIT).
-  Source: Spyglass db/generated/recipes (wago SkillLineAbility/SpellEffect, 1.60.1.70938).
-  tools/rebuild_professions_spyglass_effects_v1_2026_11_22.py
-  Primary category only (client category). Multi-stat tags: ProfessionEffectTags_v1.lua
+--[[ TOXIQLOOT Erste Hilfe – Forever SkillLine categories (v2 rebuild, 2026-11-26).
+  Spyglass db/generated/recipes (MIT, wago 1.60.1.70938) + Wago SkillLineAbility/
+  TradeSkillCategory 1.60.1.71037 for spells Spyglass does not export.
+  tools/rebuild_professions_spyglass_effects_v2_2026_11_26.py
+  One profession per spellId (Spyglass/SkillLineAbility SkillLine).
+  Multi-stat tags: ProfessionEffectTags_v1.lua
 ]]
 
 local R = TOXIQLOOT.Registry
@@ -10,7 +12,7 @@ R:Add({
   category = "crafting",
   name = "Erste Hilfe",
   status = "confirmed",
-  source = "Spyglass Forever SkillLine categories (SpellEffect)",
+  source = "Spyglass Forever SkillLine categories + Wago SkillLineAbility/TradeSkillCategory",
   groups = {
     {
       id = "camping",
@@ -26,7 +28,7 @@ R:Add({
     },
     {
       id = "bandages",
-      name = "Bandages",
+      name = "Bandagen",
       status = "confirmed",
       spyglassCategoryId = 2530,
       effectLabelEn = "Bandages",
@@ -46,23 +48,8 @@ R:Add({
       },
     },
     {
-      id = "healing_potions",
-      name = "Healing Potions",
-      status = "confirmed",
-      spyglassCategoryId = 2531,
-      effectLabelEn = "Healing Potions",
-      items = {
-        { spellId = 1244431, status = "confirmed", itemId = 118, minSkill = 1, effectCategoryId = 2531 },
-        { spellId = 1244432, status = "confirmed", itemId = 858, minSkill = 1, effectCategoryId = 2531 },
-        { spellId = 1244433, status = "confirmed", itemId = 929, minSkill = 1, effectCategoryId = 2531 },
-        { spellId = 1244434, status = "confirmed", itemId = 1710, minSkill = 155, effectCategoryId = 2531 },
-        { spellId = 1244435, status = "confirmed", itemId = 3928, minSkill = 215, effectCategoryId = 2531 },
-        { spellId = 1244436, status = "confirmed", itemId = 13446, minSkill = 275, effectCategoryId = 2531 },
-      },
-    },
-    {
       id = "curatives",
-      name = "Curatives",
+      name = "Heilmittel",
       status = "confirmed",
       spyglassCategoryId = 2533,
       effectLabelEn = "Curatives",
@@ -78,6 +65,21 @@ R:Add({
         { spellId = 1259349, status = "confirmed", itemId = 255722, minSkill = 265, effectCategoryId = 2533 },
         { spellId = 1259345, status = "confirmed", itemId = 255719, minSkill = 280, effectCategoryId = 2533 },
         { spellId = 23787, status = "confirmed", itemId = 19440, minSkill = 300, effectCategoryId = 2533 },
+      },
+    },
+    {
+      id = "healing_potions",
+      name = "Heiltränke",
+      status = "confirmed",
+      spyglassCategoryId = 2531,
+      effectLabelEn = "Healing Potions",
+      items = {
+        { spellId = 1244431, status = "confirmed", itemId = 118, minSkill = 1, effectCategoryId = 2531 },
+        { spellId = 1244432, status = "confirmed", itemId = 858, minSkill = 1, effectCategoryId = 2531 },
+        { spellId = 1244433, status = "confirmed", itemId = 929, minSkill = 1, effectCategoryId = 2531 },
+        { spellId = 1244434, status = "confirmed", itemId = 1710, minSkill = 155, effectCategoryId = 2531 },
+        { spellId = 1244435, status = "confirmed", itemId = 3928, minSkill = 215, effectCategoryId = 2531 },
+        { spellId = 1244436, status = "confirmed", itemId = 13446, minSkill = 275, effectCategoryId = 2531 },
       },
     },
   },

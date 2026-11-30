@@ -6,7 +6,8 @@ TOXIQLOOT ist ein eigenständiges Nachschlagewerk im Spiel. Es zeigt, welche Geg
 
 > Entwickelt und herausgegeben von **Divine517**. Ein Addon der Gilde TOXIQ.
 
-- Version: **1.1.0**
+- Öffentliche Release-Version (GitHub/WowUp): **1.1.0** (unverändert, bis explizit veröffentlicht)
+- Lokaler Entwicklungsstand (TOC/`ns.VERSION`): **1.1.2**
 - Spielversion: **WoW Forever 1.60.1** (Interface `16001`)
 - Sprache der Oberfläche: Deutsch
 - Lizenz: GPL-2.0-only (siehe [Lizenz](#lizenz))
@@ -25,7 +26,7 @@ TOXIQLOOT ist für **WoW Forever** gebaut und wird nur dort getestet. Es lädt �
 - **Suche** nach Gegenständen und **Favoriten** (Stern in der Itemzeile).
 - **Filter** nach Slot und Gegenstandstyp, mit „Zurücksetzen“.
 - **Fraktionsblick** in der Titelleiste: `Auto → Allianz → Horde → Beide`. „Auto“ folgt dem aktuell eingeloggten Charakter. Fraktionsgebundene Gegenstände und Gruppen werden passend ein- oder ausgeblendet; unbekannte Zuordnungen bleiben sichtbar.
-- **Berufe:** Rezeptlisten der Forever-Berufe mit Kategorien, Materialien und Ergebnis per Klick.
+- **Berufe:** Rezeptlisten der Forever-Berufe mit Kategorien (Spyglass/Wago), Materialien und Ergebnis per Klick. Badge/Mats nutzen Forever-Clientdaten zuerst. Lederverarbeitung/Schmiedekunst: Spezialisierungsgruppen in der Mittel-Navigation, soweit belegt. Herstellbare Sets (CraftableSets) zusätzlich.
 - **Rezeptquellen:** Fundort einer Rezeptzeile mit Quellentyp (Händler, Lehrer, Drop, Quest), NPC-Name, NPC-ID, Zone (wenn bekannt) und Prüfstatus. In Forever geprüfte Händler stehen zuerst.
 - **Dropchancen**, soweit beobachtete Forever-Daten vorliegen (Everloot). Fehlen Daten, wird keine Chance angezeigt.
 - **Kaufkosten bei Händlern** in der Itemzeile und im Tooltip: Gold, Ehre, Marken/Abzeichen, Händlergunst, Währungen und Tauschwaren – nur dort, wo eine Quelle den Preis belegt. Widersprechen sich Quellen, ist der Preis als „unbestätigt“ markiert.

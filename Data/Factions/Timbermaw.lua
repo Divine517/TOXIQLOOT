@@ -48,7 +48,6 @@ R:Add({
       status = "confirmed",
       items = {
         { itemId = 13484, status = "confirmed" },
-        { itemId = 15754, status = "confirmed" },
         { itemId = 15742, status = "confirmed" },
         { itemId = 22392, status = "confirmed" },
       },

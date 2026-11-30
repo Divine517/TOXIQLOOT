@@ -58,22 +58,26 @@ function ns:ItemQuality(itemId)
 end
 
 function ns:ItemLink(itemId)
+  -- Authentic GetItemInfo link only. Do not forge |Hitem:…::::::::80:::::::|
+  -- payloads: ChatEdit_InsertLink accepts them, but Forever/Classic discard
+  -- the chat message on send. See Services/Items_ChatLink.lua.
   itemId = tonumber(itemId)
   if not itemId then return nil end
   local _, link = safeGetItemInfo(itemId)
-  if link then return link end
+  if type(link) == "string" and link:find("|Hitem:", 1, true) then
+    return link
+  end
   self:RequestItem(itemId)
-  local q = self:ItemQuality(itemId)
-  local hex = (ns.QUALITY_HEX and ns.QUALITY_HEX[q]) or "|cffffffff"
-  return string.format("%s|Hitem:%d::::::::80:::::::|h[%s]|h|r", hex, itemId, self:ItemName(itemId))
+  return nil
 end
 
 function ns:ItemMeta(itemId)
   itemId = tonumber(itemId)
   if not itemId then return nil end
-  local name, _, quality, ilvl, _, _, _, _, equipLoc, _, _, classId, subClassId = safeGetItemInfo(itemId)
+  -- GetItemInfo: 4=itemLevel, 5=RequiredLevel (equip). Never confuse the two.
+  local name, _, quality, ilvl, reqLevel, _, _, _, equipLoc, _, _, classId, subClassId = safeGetItemInfo(itemId)
   if not name then
-    -- C_Item fallbacks when GetItemInfo unavailable
+    -- C_Item fallbacks when GetItemInfo unavailable (no reqLevel from C_Item alone)
     if C_Item and C_Item.GetItemNameByID then
       name = C_Item.GetItemNameByID(itemId)
     end
@@ -86,6 +90,7 @@ function ns:ItemMeta(itemId)
       name = name,
       quality = quality,
       ilvl = ilvl,
+      reqLevel = tonumber(reqLevel) or 0,
       equipLoc = equipLoc,
       classId = classId,
       subClassId = subClassId,
@@ -95,6 +100,7 @@ function ns:ItemMeta(itemId)
     name = name,
     quality = quality,
     ilvl = ilvl,
+    reqLevel = tonumber(reqLevel) or 0,
     equipLoc = equipLoc,
     classId = classId,
     subClassId = subClassId,

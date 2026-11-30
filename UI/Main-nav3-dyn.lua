@@ -20,11 +20,18 @@ local UI = ns.UI
 
 local function L(key, fb) return ns:LText(key, fb) end
 
+local function groupDisplayName(name)
+  if ns.ProfessionGroupLabel then return ns:ProfessionGroupLabel(name) end
+  if ns.CraftingGroupLabel then return ns:CraftingGroupLabel(name) end
+  return name
+end
+
 local ROWS_MAX = 40
 local GROUPS_MAX = 40
 local MID_MAX = 40
 local ITEM_ROW_H = 46 -- Boss/Loot: Name + Meta
 local RECIPE_ROW_H = 58 -- Rezepte: Name + Meta + gelber Fundort
+local ACQ_ROW_H = 20 -- compact source rows (UX Variante A)
 local GROUP_ROW_H = 34
 local MID_ROW_H = 30
 local ITEM_TOP = 78
@@ -36,16 +43,22 @@ local FUNDORT_YELLOW = { 1.00, 0.92, 0.20 }
 
 local state -- assigned below; forward-declared so currentItemRowH sees the upvalue
 
+local function isRecipeCategory(cat)
+  return cat == "crafting" or cat == "craftablesets"
+end
+
 local function currentItemRowH()
-  -- Erstmal nur Berufe brauchen die dritte Fundort-Zeile
-  if state and state.category == "crafting" then return RECIPE_ROW_H end
+  -- Erstmal nur Berufe / Herstellbare Sets brauchen die dritte Fundort-Zeile
+  if state and isRecipeCategory(state.category) then return RECIPE_ROW_H end
   return ITEM_ROW_H
 end
-local frame, itemRows, groupRows, midBtns, sideBtns, backBtn, midScroll, contentScroll, matsFrame
+local frame, itemRows, groupRows, midBtns, sideBtns, backBtn, midScroll, contentScroll, matsFrame, profSortBtn
 local visRows, visGroups, visMid = 11, 12, 16
 
 state = {
   expandedEntryId = nil, -- Nav3: one expanded entry in mid
+  expandedItemId = nil, -- item list: acquisition expand (itemId)
+  expandedSpellId = nil, -- recipe list: source expand (spellId); exclusive with expandedItemId
   category = "dungeons",
   entryId = nil,
   groupId = nil,
@@ -110,7 +123,12 @@ local function visM() return state.visMid or visMid or 16 end
 
 -- Nav3 tree (expandable subgroups in mid) only for these categories; others keep Nav2 groups-mode.
 local function isTreeEntry(e)
-  return e ~= nil and (e.category == "crafting" or e.category == "dungeons" or e.category == "raids")
+  return e ~= nil and (
+    isRecipeCategory(e.category)
+    or e.category == "dungeons"
+    or e.category == "raids"
+    or e.category == "world"
+  )
 end
 
 -- Expand/collapse is decided here only; SelectEntry never touches state.expandedEntryId.
@@ -246,9 +264,55 @@ local function attachMatIcons(row)
   row.matMore:Hide()
 end
 
+local EXPAND_TEX_PLUS = "Interface\\Buttons\\UI-PlusButton-Up"
+local EXPAND_TEX_MINUS = "Interface\\Buttons\\UI-MinusButton-Up"
+local EXPAND_TEX_HILITE = "Interface\\Buttons\\UI-PlusButton-Hilight"
+
+local function setExpandGlyph(b, open)
+  if not b then return end
+  b.open = open and true or false
+  b.tex:SetTexture(open and EXPAND_TEX_MINUS or EXPAND_TEX_PLUS)
+  b.tex:Show()
+  b:SetBackdropColor(0, 0, 0, open and 0.35 or 0.2)
+end
+
+local function attachExpandBtn(row)
+  if row.expandBtn then return end
+  local b = CreateFrame("Button", nil, row, "BackdropTemplate")
+  b:SetSize(18, 18)
+  b:SetPoint("LEFT", 6, 0)
+  b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8" })
+  b.tex = b:CreateTexture(nil, "ARTWORK")
+  b.tex:SetSize(16, 16)
+  b.tex:SetPoint("CENTER")
+  b:SetHighlightTexture(EXPAND_TEX_HILITE, "ADD")
+  b:RegisterForClicks("AnyUp")
+  b:SetScript("OnClick", function()
+    if IsModifiedClick("CHATLINK") then
+      if row.spellId then
+        ns:InsertRecipeChatLink(row.spellId, row.createdItemId)
+      elseif row.itemId then
+        ns:InsertItemChatLink(row.itemId)
+      end
+      return
+    end
+    UI:ToggleRowExpand(row)
+  end)
+  b:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    GameTooltip:AddLine(self.open and "Quellen zuklappen" or "Quellen aufklappen", 1, 1, 1)
+    GameTooltip:Show()
+  end)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  setExpandGlyph(b, false)
+  b:Hide()
+  row.expandBtn = b
+end
+
 local function ensureItemRow(i)
   if itemRows[i] then
     attachMatIcons(itemRows[i])
+    attachExpandBtn(itemRows[i])
     return itemRows[i]
   end
   local content = frame.content
@@ -258,7 +322,7 @@ local function ensureItemRow(i)
   row:SetBackdropColor(1, 1, 1, 0.035)
   row.ring = row:CreateTexture(nil, "ARTWORK")
   row.ring:SetSize(34, 34)
-  row.ring:SetPoint("LEFT", 8, 0)
+  row.ring:SetPoint("LEFT", 28, 0)
   row.icon = row:CreateTexture(nil, "OVERLAY")
   row.icon:SetSize(30, 30)
   row.icon:SetPoint("CENTER", row.ring, "CENTER")
@@ -292,10 +356,23 @@ local function ensureItemRow(i)
       ns:RequestSpell(self.spellId)
       return
     end
+    if self.acqText then
+      GameTooltip:AddLine(self.acqText, 0.85, 0.92, 0.85, true)
+      local tips = self.acqTipLines
+      if tips then
+        for ti = 1, #tips do
+          GameTooltip:AddLine(tips[ti], 0.65, 0.68, 0.72, true)
+        end
+      elseif self.name and self.name.IsTruncated and self.name:IsTruncated() then
+        -- text-only fallback already added as title
+      end
+      GameTooltip:Show()
+      return
+    end
     if not self.itemId then return end
     if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.itemId)
     else
-      local link = ns:ItemLink(self.itemId)
+      local link = ns:ItemTooltipHyperlink(self.itemId)
       if link then GameTooltip:SetHyperlink(link) end
     end
     GameTooltip:AddLine("ID " .. self.itemId, 0.5, 0.5, 0.5)
@@ -316,25 +393,36 @@ local function ensureItemRow(i)
     GameTooltip:Hide()
   end)
   row:SetScript("OnClick", function(self, button)
-    if self.spellId then
-      UI:ShowProfessionMats(self.spellId)
+    -- CHATLINK before any panel open: recipes previously skipped linking entirely.
+    if IsModifiedClick("CHATLINK") then
+      if self.spellId then
+        ns:InsertRecipeChatLink(self.spellId, self.createdItemId)
+      elseif self.itemId then
+        ns:InsertItemChatLink(self.itemId)
+      end
       return
+    end
+    if self.spellId then
+      UI:ShowProfessionMats(self.spellId, false, self.createdItemId)
+      return
+    end
+    if self.acqText then
+      return -- acquisition detail rows are not interactive beyond display
     end
     if not self.itemId then return end
-    if IsModifiedClick("CHATLINK") then
-      local link = ns:ItemLink(self.itemId)
-      if link and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
-      return
-    end
     if button == "RightButton" or IsAltKeyDown() then
       ns:ToggleFavourite(self.itemId)
       UI:PaintItems()
+      return
     end
+    -- Left click: toggle expandable acquisition sources
+    UI:ToggleRowExpand(self)
   end)
   row.star:SetScript("OnClick", function()
     if row.itemId then ns:ToggleFavourite(row.itemId) UI:PaintItems() end
   end)
   attachMatIcons(row)
+  attachExpandBtn(row)
   row:Hide()
   itemRows[i] = row
   return row
@@ -347,8 +435,11 @@ function UI:ClearRowMats(row)
     ic:Hide()
     ic.itemId = nil
     ic:SetScript("OnEnter", nil)
+    ic:SetScript("OnClick", nil)
   end
   if row.matMore then row.matMore:Hide() end
+  if row.matMoreBtn then row.matMoreBtn:Hide() end
+  row._matOverflow = nil
 end
 
 function UI:PaintRowMats(row, spellId)
@@ -396,11 +487,21 @@ function UI:PaintRowMats(row, spellId)
       GameTooltip:SetOwner(self, "ANCHOR_TOP")
       if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.itemId)
       else
-        local link = ns:ItemLink(self.itemId)
+        local link = ns:ItemTooltipHyperlink(self.itemId)
         if link then GameTooltip:SetHyperlink(link) end
       end
       if mr.count then GameTooltip:AddLine("x" .. tostring(mr.count), 0.8, 0.8, 0.8) end
       GameTooltip:Show()
+    end)
+    ic:SetScript("OnClick", function(self)
+      if self.itemId and IsModifiedClick("CHATLINK") then
+        ns:InsertItemChatLink(self.itemId)
+        return
+      end
+      local parent = self:GetParent()
+      if parent and parent.spellId then
+        UI:ShowProfessionMats(parent.spellId, false, parent.createdItemId)
+      end
     end)
     x = x - (MAT_ICON + MAT_GAP)
   end
@@ -410,13 +511,33 @@ function UI:PaintRowMats(row, spellId)
     row.matMore:ClearAllPoints()
     row.matMore:SetPoint("RIGHT", row.star, "LEFT", x, 0)
     row.matMore:Show()
-    -- tooltip with remaining mats on the row name area already; attach to more label via parent OnEnter supplement
     row._matOverflow = {}
     for m = maxShow + 1, #mats do
       row._matOverflow[#row._matOverflow + 1] = mats[m]
     end
+    if not row.matMoreBtn then
+      row.matMoreBtn = CreateFrame("Button", nil, row)
+      row.matMoreBtn:SetSize(28, MAT_ICON)
+      row.matMoreBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+      row.matMoreBtn:SetScript("OnEnter", function(self)
+        local overflow = row._matOverflow
+        if not overflow or #overflow == 0 then return end
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine("Weitere Materialien", 1, 1, 1)
+        for oi = 1, #overflow do
+          local om = overflow[oi]
+          local nm = ns:ItemName(om.itemId)
+          GameTooltip:AddLine(string.format("%dx %s (#%d)", om.count or 1, nm or "?", om.itemId), 0.8, 0.8, 0.8)
+        end
+        GameTooltip:Show()
+      end)
+    end
+    row.matMoreBtn:ClearAllPoints()
+    row.matMoreBtn:SetPoint("RIGHT", row.star, "LEFT", x, 0)
+    row.matMoreBtn:Show()
   else
     row._matOverflow = nil
+    if row.matMoreBtn then row.matMoreBtn:Hide() end
   end
   -- shrink text columns to not overlap mats
   local rightPad = 36 + (maxShow + (needMore and 1 or 0)) * (MAT_ICON + MAT_GAP) + 8
@@ -431,10 +552,12 @@ function UI:RelayoutLists()
   if ch < 50 then ch = 400 end
   if mh < 50 then mh = 400 end
   local rowH = currentItemRowH()
-  local vr = math.max(3, math.min(ROWS_MAX, math.floor((ch - ITEM_TOP - 10) / rowH)))
+  -- Enough widgets for compact acq packing (many short rows in one viewport)
+  local vr = math.max(3, math.min(ROWS_MAX, math.floor((ch - ITEM_TOP - 10) / ACQ_ROW_H)))
   local vg = math.max(3, math.min(GROUPS_MAX, math.floor((ch - GROUP_TOP - 10) / GROUP_ROW_H)))
   local vm = math.max(3, math.min(MID_MAX, math.floor((mh - MID_TOP - 8) / MID_ROW_H)))
   state.visRows, state.visGroups, state.visMid = vr, vg, vm
+  state._contentPixelH = math.max(0, ch - ITEM_TOP - 10)
   visRows, visGroups, visMid = vr, vg, vm
 
   for i = 1, math.max(vr, #(itemRows or {})) do
@@ -442,11 +565,12 @@ function UI:RelayoutLists()
     row:SetHeight(rowH - 4)
     row:ClearAllPoints()
     if i <= vr then
-      row:SetPoint("TOPLEFT", 10, -ITEM_TOP - (i - 1) * rowH)
-      row:SetPoint("TOPRIGHT", -22, -ITEM_TOP - (i - 1) * rowH)
+      -- Final TOP offsets are assigned in PaintItems (mixed item/acq heights).
+      row:SetPoint("TOPLEFT", 10, -ITEM_TOP - (i - 1) * ACQ_ROW_H)
+      row:SetPoint("TOPRIGHT", -22, -ITEM_TOP - (i - 1) * ACQ_ROW_H)
     else
       row:Hide()
-      row.itemId, row.spellId = nil, nil
+      row.itemId, row.spellId, row.createdItemId = nil, nil, nil
       self:ClearRowMats(row)
       if row.fundort then row.fundort:SetText("") row.fundort:Hide() end
     end
@@ -473,10 +597,8 @@ function UI:RelayoutLists()
     end
   end
 
-  -- clamp scroll offsets
+  -- clamp scroll offsets (PaintItems recomputes mixed-height max offset)
   if state.rightMode == "items" then
-    local maxo = math.max(0, #(state.rows or {}) - vr)
-    state.itemOff = math.min(state.itemOff or 0, maxo)
     self:PaintItems()
   elseif state.rightMode == "groups" then
     local maxo = math.max(0, #(state.groupList or {}) - vg)
@@ -515,6 +637,10 @@ function UI:Create()
   frame:SetClampedToScreen(true)
   frame:Hide()
   tinsert(UISpecialFrames, "TOXIQLOOTFrame")
+  -- matsFrame stays parented to UIParent (saved position is UIParent-relative), so close it here.
+  frame:HookScript("OnHide", function()
+    if matsFrame then matsFrame:Hide() end
+  end)
   T.Paint(frame, T.WINDOW, 0.97)
 
   local titleBar = CreateFrame("Frame", nil, frame)
@@ -700,14 +826,93 @@ function UI:Create()
   backBtn:SetScript("OnClick", function() UI:GoBack() end)
   backBtn:Hide()
 
-  local reset = btn(filterBar, 110, 26)
-  reset:SetPoint("LEFT", 0, 0)
+  local SLOT_ORDER = {
+    "ALL", "HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "WRIST", "HANDS",
+    "WAIST", "LEGS", "FEET", "FINGER", "TRINKET", "WEAPON", "OFFHAND",
+  }
+  local SLOT_LABEL = {
+    ALL = L("SLOT_ALL", "Alle Slots"),
+    HEAD = L("SLOT_HEAD", "Kopf"),
+    NECK = L("SLOT_NECK", "Hals"),
+    SHOULDER = L("SLOT_SHOULDER", "Schulter"),
+    BACK = L("SLOT_BACK", "Rücken"),
+    CHEST = L("SLOT_CHEST", "Brust"),
+    WRIST = L("SLOT_WRIST", "Handgelenk"),
+    HANDS = L("SLOT_HANDS", "Hände"),
+    WAIST = L("SLOT_WAIST", "Taille"),
+    LEGS = L("SLOT_LEGS", "Beine"),
+    FEET = L("SLOT_FEET", "Füße"),
+    FINGER = L("SLOT_FINGER", "Finger"),
+    TRINKET = L("SLOT_TRINKET", "Schmuck"),
+    WEAPON = L("SLOT_WEAPON", "Waffe"),
+    OFFHAND = L("SLOT_OFFHAND", "Schild/Nebenhand"),
+  }
+  local ITYPE_ORDER = { "ALL", "CLOTH", "LEATHER", "MAIL", "PLATE", "WEAPON", "OTHER" }
+  local ITYPE_LABEL = {
+    ALL = L("ITYPE_ALL", "Alle Arten"),
+    CLOTH = L("ITYPE_CLOTH", "Stoff"),
+    LEATHER = L("ITYPE_LEATHER", "Leder"),
+    MAIL = L("ITYPE_MAIL", "Kette"),
+    PLATE = L("ITYPE_PLATE", "Platte"),
+    WEAPON = L("ITYPE_WEAPON", "Waffe"),
+    OTHER = L("ITYPE_OTHER", "Sonstiges"),
+  }
+  local function cycleFilterKey(cur, order)
+    local i = 1
+    for idx, v in ipairs(order) do
+      if v == cur then i = idx break end
+    end
+    return order[(i % #order) + 1]
+  end
+
+  local fSlot = btn(filterBar, 120, 26)
+  fSlot:SetPoint("LEFT", 0, 0)
+  fSlot:SetScript("OnClick", function()
+    if not ns.db then return end
+    ns.db.filters = ns:SanitizeFilters(ns.db.filters)
+    ns.db.filters.slot = cycleFilterKey(ns.db.filters.slot or "ALL", SLOT_ORDER)
+    UI:RefreshItems()
+  end)
+  frame.filterSlot = fSlot
+
+  local fType = btn(filterBar, 110, 26)
+  fType:SetPoint("LEFT", fSlot, "RIGHT", 8, 0)
+  fType:SetScript("OnClick", function()
+    if not ns.db then return end
+    ns.db.filters = ns:SanitizeFilters(ns.db.filters)
+    ns.db.filters.itype = cycleFilterKey(ns.db.filters.itype or "ALL", ITYPE_ORDER)
+    UI:RefreshItems()
+  end)
+  frame.filterType = fType
+
+  local reset = btn(filterBar, 130, 26)
+  reset:SetPoint("LEFT", fType, "RIGHT", 8, 0)
   reset.text:SetText(L("RESET", "Zurücksetzen"))
   reset:SetScript("OnClick", function()
     ns.db.filters = ns:DefaultFilters()
     UI:RefreshItems()
   end)
   frame.filterReset = reset
+  frame._filterSlotLabels = SLOT_LABEL
+  frame._filterTypeLabels = ITYPE_LABEL
+
+  -- Berufe: Skillstufe (default) ↔ A–Z within the current group
+  profSortBtn = btn(filterBar, 110, 26)
+  profSortBtn:SetPoint("RIGHT", 0, 0)
+  profSortBtn:Hide()
+  profSortBtn:SetScript("OnClick", function()
+    if ns.ToggleProfessionSortMode then ns:ToggleProfessionSortMode() end
+    UI:UpdateProfessionSortButton()
+    if state.rightMode == "items" then UI:RefreshItems() end
+  end)
+  profSortBtn:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:AddLine(L("PROF_SORT_TIP", "Rezept-Sortierung in der Gruppe"), 1, 1, 1)
+    GameTooltip:AddLine(L("PROF_SORT_TIP2", "Skillstufe = Standard · A–Z nur innerhalb der Kategorie"), 0.7, 0.7, 0.7, true)
+    GameTooltip:Show()
+  end)
+  profSortBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  frame.profSortBtn = profSortBtn
 
   -- Right: group list buttons
   groupRows = {}
@@ -752,8 +957,9 @@ function UI:Create()
       state.groupOff = math.min(maxo, math.max(0, state.groupOff - d * 3))
       UI:PaintGroups()
     else
-      local maxo = math.max(0, #state.rows - visR())
-      state.itemOff = math.min(maxo, math.max(0, state.itemOff - d * 3))
+      local viewN = #(UI:BuildItemView() or {})
+      local maxo = math.max(0, viewN - 1)
+      state.itemOff = math.min(maxo, math.max(0, (state.itemOff or 0) - d * 3))
       UI:PaintItems()
     end
   end)
@@ -802,6 +1008,7 @@ function UI:Create()
 
   self.frame = frame
   self:ApplyLayout()
+  self:UpdateFilterLabel()
   -- initial dynamic row counts after anchors resolve
   if C_Timer and C_Timer.After then
     C_Timer.After(0, function() UI:RelayoutLists() end)
@@ -832,6 +1039,7 @@ function UI:ClearItemWidgets()
       row:Hide()
       row.itemId = nil
       row.spellId = nil
+      row.createdItemId = nil
       if row.icon then row.icon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark") end
       if row.name then row.name:SetText("") end
       if row.src then row.src:SetText("") end
@@ -850,9 +1058,47 @@ function UI:ResetItemListState()
   if matsFrame then
     matsFrame:Hide()
     matsFrame.spellId = nil
+    matsFrame.fallbackCreatedItemId = nil
   end
   if frame and frame.count and state.rightMode ~= "groups" then
     frame.count:SetText("")
+  end
+end
+
+function UI:UpdateProfessionSortButton()
+  if not profSortBtn then return end
+  local show = isRecipeCategory(state.category) and state.rightMode == "items"
+  profSortBtn:SetShown(show)
+  if not show then return end
+  local mode = ns.GetProfessionSortMode and ns:GetProfessionSortMode() or "skill"
+  if mode == "alpha" then
+    profSortBtn.text:SetText(L("PROF_SORT_ALPHA", "A–Z"))
+  else
+    profSortBtn.text:SetText(L("PROF_SORT_SKILL", "Skillstufe"))
+  end
+end
+
+function UI:UpdateFilterLabel()
+  if not frame then return end
+  local f = ns.db and ns:SanitizeFilters(ns.db.filters) or ns:DefaultFilters()
+  if ns.db then ns.db.filters = f end
+  local slotLabs = frame._filterSlotLabels or {}
+  local typeLabs = frame._filterTypeLabels or {}
+  local slotKey = f.slot or "ALL"
+  local typeKey = f.itype or "ALL"
+  if frame.filterSlot and frame.filterSlot.text then
+    frame.filterSlot.text:SetText(slotLabs[slotKey] or slotKey)
+  end
+  if frame.filterType and frame.filterType.text then
+    frame.filterType.text:SetText(typeLabs[typeKey] or typeKey)
+  end
+  local active = ns:FiltersActive(f)
+  if frame.filterReset and frame.filterReset.text then
+    if active then
+      frame.filterReset.text:SetText(L("RESET_FILTER_ON", "Filter an · Reset"))
+    else
+      frame.filterReset.text:SetText(L("RESET", "Zurücksetzen"))
+    end
   end
 end
 
@@ -862,15 +1108,25 @@ function UI:SetRightMode(mode)
   local showItems = (mode == "items")
   if backBtn then
     backBtn:SetShown(showItems)
-    if frame.filterReset then
-      frame.filterReset:ClearAllPoints()
+    if frame.filterSlot then
+      frame.filterSlot:ClearAllPoints()
       if showItems then
-        frame.filterReset:SetPoint("LEFT", backBtn, "RIGHT", 8, 0)
+        frame.filterSlot:SetPoint("LEFT", backBtn, "RIGHT", 8, 0)
       else
-        frame.filterReset:SetPoint("LEFT", 0, 0)
+        frame.filterSlot:SetPoint("LEFT", 0, 0)
       end
     end
+    if frame.filterType and frame.filterSlot then
+      frame.filterType:ClearAllPoints()
+      frame.filterType:SetPoint("LEFT", frame.filterSlot, "RIGHT", 8, 0)
+    end
+    if frame.filterReset and frame.filterType then
+      frame.filterReset:ClearAllPoints()
+      frame.filterReset:SetPoint("LEFT", frame.filterType, "RIGHT", 8, 0)
+    end
   end
+  self:UpdateFilterLabel()
+  self:UpdateProfessionSortButton()
   for i = 1, math.max(visG(), #(groupRows or {})) do
     if groupRows[i] then groupRows[i]:SetShown(false) end
   end
@@ -927,7 +1183,7 @@ function UI:BuildMiddleRows()
       for _, g in ipairs(ns:GetEntryGroups(e)) do
         if g.id ~= nil and (g.itemCount or 0) > 0 then
           local gname = g.name or g.id
-          if ns.CraftingGroupLabel then gname = ns:CraftingGroupLabel(gname) end
+          gname = groupDisplayName(gname)
           flat[#flat + 1] = {
             kind = "group",
             entryId = e.id,
@@ -995,7 +1251,7 @@ function UI:BuildGroupList(entry)
       and string.format(" |cff777777(%d)|r", g.itemCount)
       or " |cffffbf4d(0)|r"
     local gname = g.name or g.id
-    if ns.CraftingGroupLabel then gname = ns:CraftingGroupLabel(gname) end
+    gname = groupDisplayName(gname)
     table.insert(list, {
       isAll = false,
       groupId = g.id,
@@ -1064,6 +1320,8 @@ function UI:SelectCategory(cat)
   if not cat then return end
   saveMem() -- persist previous category
   state.category = cat
+  state.expandedItemId = nil -- clear acquisition expand on category change
+  state.expandedSpellId = nil
   for id, b in pairs(sideBtns) do b:SetOn(id == cat) end
   -- Zeilenhöhe wechselt zwischen Loot (46) und Rezept+Fundort (58)
   self:RelayoutLists()
@@ -1163,7 +1421,7 @@ function UI:SelectGroup(groupId, quiet)
     for _, g in ipairs(entry.groups or {}) do
       if g.id == groupId then
         gname = g.name
-        if ns.CraftingGroupLabel then gname = ns:CraftingGroupLabel(gname) end
+        gname = groupDisplayName(gname)
         break
       end
     end
@@ -1209,10 +1467,163 @@ function UI:GetBaseRows()
   return ns:CollectEntryItems(entry, state.groupId)
 end
 
+local function appendAcqLines(view, lines)
+  if not lines then return end
+  for li = 1, #lines do
+    local Lrow = lines[li]
+    view[#view + 1] = {
+      kind = "acq",
+      text = Lrow.text or "",
+      subKind = Lrow.subKind,
+      tipLines = Lrow.tipLines,
+      sourceId = Lrow.sourceId,
+    }
+  end
+end
+
+local function appendItemAcq(view, itemId, opts)
+  if not ns.GetItemAcquisitionView then return end
+  local acq = ns:GetItemAcquisitionView(itemId, opts or { maxNpc = 8 })
+  appendAcqLines(view, acq and acq.lines)
+  return acq
+end
+
+-- Recipe expand: compact recipe fundort first; created-item drops only when real data exists.
+local function appendRecipeAcq(view, r)
+  local spellId = r.spellId
+  if ns.GetRecipeAcquisitionView then
+    local racq = ns:GetRecipeAcquisitionView(spellId)
+    appendAcqLines(view, racq and racq.lines)
+  else
+    local srcLines = ns.GetRecipeSourceLines and ns:GetRecipeSourceLines(spellId) or {}
+    if #srcLines == 0 then
+      view[#view + 1] = { kind = "acq", text = L("RECIPE_SOURCE_UNKNOWN", "Rezeptfundort unbekannt"), subKind = "empty" }
+    else
+      for si = 1, #srcLines do
+        view[#view + 1] = { kind = "acq", text = tostring(srcLines[si]), subKind = "recipe" }
+      end
+    end
+  end
+  local info = ns.ProfessionMats and ns:ProfessionMats(spellId)
+  local created = tonumber((info and info.createdItemId) or r.createdItemId)
+  if created and created > 0 and ns.GetItemAcquisitionView then
+    local itemAcq = ns:GetItemAcquisitionView(created, {
+      maxNpc = 5,
+      skipRegistry = true,
+      skipClassic = true,
+      skipEmpty = true,
+    })
+    if itemAcq and (itemAcq.hasDrops or itemAcq.hasVendor) and itemAcq.lines and #itemAcq.lines > 0 then
+      view[#view + 1] = {
+        kind = "acq",
+        text = "Beute (hergestellt)",
+        subKind = "header",
+        tipLines = {
+          "Quellen für den hergestellten Gegenstand #" .. created,
+          "Rezeptfundort steht in den Zeilen darüber",
+        },
+      }
+      appendAcqLines(view, itemAcq.lines)
+    end
+  end
+end
+
+function UI:BuildItemView()
+  local view = {}
+  local rows = state.rows or {}
+  local exp = state.expandedItemId
+  local expS = state.expandedSpellId
+  for i = 1, #rows do
+    local r = rows[i]
+    view[#view + 1] = { kind = "item", data = r }
+    if r.spellId then
+      if expS and r.spellId == expS then appendRecipeAcq(view, r) end
+    elseif exp and r.itemId and r.itemId == exp then
+      appendItemAcq(view, r.itemId)
+    end
+  end
+  return view
+end
+
+-- Keep the expanded parent row plus a few of its child lines inside the visible window.
+function UI:ScrollExpandedIntoView()
+  local view = self:BuildItemView()
+  local vr = visR()
+  local n = #view
+  local parentIdx
+  for i = 1, n do
+    local s = view[i]
+    local d = s.kind == "item" and s.data
+    if d and ((state.expandedSpellId and d.spellId == state.expandedSpellId)
+        or (state.expandedItemId and not d.spellId and d.itemId == state.expandedItemId)) then
+      parentIdx = i
+      break
+    end
+  end
+  local maxo = math.max(0, n - vr)
+  local off = math.min(state.itemOff or 0, maxo)
+  if parentIdx then
+    local children = 0
+    for i = parentIdx + 1, n do
+      if view[i].kind ~= "acq" then break end
+      children = children + 1
+    end
+    -- Compact acq rows: keep more children in view (up to ~10)
+    local lastWanted = parentIdx + math.min(children, math.max(1, vr - 1), 10)
+    if lastWanted > off + vr then off = lastWanted - vr end
+    if parentIdx - 1 < off then off = parentIdx - 1 end
+  end
+  state.itemOff = math.max(0, math.min(off, maxo))
+end
+
+local function slotHeight(slot)
+  if slot and slot.kind == "acq" then return ACQ_ROW_H end
+  return currentItemRowH()
+end
+
+-- How many view slots fit in the content pixel budget starting at itemOff.
+local function countFitSlots(view, itemOff, pixelH)
+  local used, count = 0, 0
+  local n = #(view or {})
+  for i = (itemOff or 0) + 1, n do
+    local h = slotHeight(view[i])
+    if count > 0 and used + h > pixelH then break end
+    used = used + h
+    count = count + 1
+    if count >= ROWS_MAX then break end
+  end
+  return math.max(count, 1)
+end
+
+function UI:ToggleRowExpand(row)
+  if not row then return end
+  if row.spellId then
+    if state.expandedSpellId == row.spellId then
+      state.expandedSpellId = nil
+    else
+      state.expandedSpellId = row.spellId
+      state.expandedItemId = nil
+    end
+  elseif row.itemId then
+    if state.expandedItemId == row.itemId then
+      state.expandedItemId = nil
+    else
+      state.expandedItemId = row.itemId
+      state.expandedSpellId = nil
+    end
+  else
+    return
+  end
+  self:ScrollExpandedIntoView()
+  self:PaintItems()
+end
+
 function UI:RefreshItems()
   if ns.db then ns.db.filters = ns:SanitizeFilters(ns.db.filters) end
   local gen = (state._listGen or 0) + 1
   state._listGen = gen
+  state.expandedItemId = nil
+  state.expandedSpellId = nil
   self:ClearItemWidgets()
   local base = self:GetBaseRows()
   local filtered = ns:FilterRows(base, ns.db and ns.db.filters)
@@ -1224,6 +1635,7 @@ function UI:RefreshItems()
     for i = 1, #base do state.rows[i] = base[i] end
     ns:Print("Filter hat alle Items ausgeblendet – Filter zurückgesetzt.")
   end
+  self:UpdateFilterLabel()
   if state._listGen ~= gen then return end
   -- Preload so first paint is not empty/magenta
   for i = 1, math.min(#state.rows, 40) do
@@ -1236,34 +1648,121 @@ end
 
 function UI:PaintItems()
   if not itemRows then return end
-  local vr = visR()
-  local n = #state.rows
-  local raw = state._rawCount or n
-  if n == 0 and raw > 0 and ns:FiltersActive() then
+  local view = self:BuildItemView()
+  state._view = view
+  local n = #view
+  local pixelH = state._contentPixelH
+  if not pixelH or pixelH < 40 then
+    local ch = frame.content and frame.content:GetHeight() or 400
+    pixelH = math.max(40, ch - ITEM_TOP - 10)
+    state._contentPixelH = pixelH
+  end
+  -- Max offset: leave at least one viewport of content
+  local maxo = 0
+  for trial = 0, n do
+    if trial > 0 and countFitSlots(view, trial, pixelH) <= 0 then break end
+    maxo = trial
+    local rem = 0
+    for i = trial + 1, n do rem = rem + slotHeight(view[i]) end
+    if rem <= pixelH then break end
+  end
+  maxo = math.max(0, math.min(maxo, math.max(0, n - 1)))
+  state.itemOff = math.min(state.itemOff or 0, maxo)
+  local fit = countFitSlots(view, state.itemOff, pixelH)
+  local vrWidgets = visR()
+
+  local itemN = #(state.rows or {})
+  local raw = state._rawCount or itemN
+  local filtOn = ns:FiltersActive()
+  if itemN == 0 and raw > 0 and filtOn then
     frame.count:SetText(string.format("0 / %d (%s)", raw, L("FILTER_ACTIVE", "Filter aktiv")))
   else
-    frame.count:SetText(n .. " " .. L("ITEMS", "Gegenstände"))
+    local expMark = (state.expandedItemId or state.expandedSpellId) and " |cff33ff99[-]|r" or ""
+    local filtMark = filtOn and (" |cff33ff99(" .. L("FILTER_ACTIVE", "Filter aktiv") .. ")|r") or ""
+    frame.count:SetText(itemN .. " " .. L("ITEMS", "Gegenstände") .. filtMark .. expMark)
   end
-  local maxo = math.max(0, n - vr)
-  state.itemOff = math.min(state.itemOff or 0, maxo)
-  for i = 1, math.max(vr, #(itemRows or {})) do
+
+  local y = -ITEM_TOP
+  for i = 1, math.max(vrWidgets, #(itemRows or {})) do
     local row = ensureItemRow(i)
-    local data = (i <= vr) and state.rows[state.itemOff + i] or nil
-    if data then
+    local slot = (i <= fit) and view[state.itemOff + i] or nil
+    if slot then
+      local h = slotHeight(slot)
+      row:SetHeight(math.max(16, h - 2))
+      row:ClearAllPoints()
+      row:SetPoint("TOPLEFT", 10, y)
+      row:SetPoint("TOPRIGHT", -22, y)
+      y = y - h
+    end
+    if slot and slot.kind == "acq" then
       row:Show()
-      -- Exclusive bind: never keep a leftover spellId on an item row (or vice versa).
+      self:ClearRowMats(row)
+      layoutRowTexts(row, 40, false)
+      row.itemId = nil
+      row.spellId = nil
+      row.createdItemId = nil
+      row.acqText = slot.text
+      row.acqTipLines = slot.tipLines
+      if row.expandBtn then row.expandBtn:Hide() end
+      row.icon:Hide()
+      row.ring:Hide()
+      local isHeader = (slot.subKind == "header")
+      local acqColor = isHeader and "|cffffd200" or "|cffc8d0c8"
+      row.name:ClearAllPoints()
+      row.name:SetPoint("LEFT", row, "LEFT", isHeader and 28 or 36, 0)
+      row.name:SetPoint("RIGHT", -12, 0)
+      row.name:SetWordWrap(false)
+      if row.name.SetMaxLines then row.name:SetMaxLines(1) end
+      row.name:SetText(acqColor .. (slot.text or "") .. "|r")
+      row.src:SetText("")
+      if row.fundort then row.fundort:SetText("") row.fundort:Hide() end
+      if row.dropPct then row.dropPct:Hide() end
+      if row.buyPrice then row.buyPrice:Hide() end
+      row.star:Hide()
+      row.star:EnableMouse(false)
+      row:SetBackdropColor(1, 1, 1, isHeader and 0.05 or 0.02)
+    elseif slot and slot.kind == "item" and slot.data then
+      local data = slot.data
+      row:Show()
+      row.acqText = nil
+      row.acqTipLines = nil
+      row.star:Show()
+      row.star:EnableMouse(true)
+      row.icon:Show()
+      row.ring:Show()
+      row.icon:SetVertexColor(1, 1, 1, 1)
+      row:SetBackdropColor(1, 1, 1, 0.035)
+      if row.name.SetWordWrap then row.name:SetWordWrap(true) end
       if data.spellId then
         row.itemId = nil
         row.spellId = data.spellId
+        row.createdItemId = data.createdItemId
+        if row.expandBtn then
+          setExpandGlyph(row.expandBtn, state.expandedSpellId == data.spellId)
+          row.expandBtn:Show()
+        end
         ns:RequestSpell(data.spellId)
-        local icon = ns:ProfessionSpellIcon(data.spellId)
+        local icon = ns:ProfessionSpellIcon(data.spellId, data.createdItemId)
         if not icon or icon == 0 or icon == "" then
           icon = "Interface\\Icons\\INV_Misc_QuestionMark"
         end
         row.icon:SetTexture(icon)
-        row.ring:SetColorTexture(T.ACCENT[1], T.ACCENT[2], T.ACCENT[3], 0.85)
+        local mats = ns.ProfessionMats and ns:ProfessionMats(data.spellId)
+        local created = tonumber(data.createdItemId or (mats and mats.createdItemId))
+        local q
+        if created and created > 0 then
+          ns:RequestItem(created)
+          q = ns:ItemQuality(created)
+        end
+        local qc = q and ns.QUALITY_COLORS[q]
+        if qc then
+          row.ring:SetColorTexture(qc[1], qc[2], qc[3], 1)
+        else
+          row.ring:SetColorTexture(T.ACCENT[1], T.ACCENT[2], T.ACCENT[3], 0.85)
+        end
         local nm = ns:ProfessionSpellName(data.spellId)
-        row.name:SetText("|cffffff00" .. nm .. "|r")
+        local hex = (qc and ns.QUALITY_HEX[q]) or "|cffffff00"
+        row.name:SetText(hex .. nm .. "|r")
         local skill = ns:ProfessionSkillText(data.spellId)
         row.src:SetText((skill or "") .. string.format("  |cff666666#%d|r", data.spellId))
         local fo = formatRecipeFundort(data)
@@ -1281,12 +1780,21 @@ function UI:PaintItems()
         row.star.tex:SetVertexColor(0.35, 0.35, 0.35)
         row._recipeFundort = hasFo
         if row.dropPct then row.dropPct:Hide() end
-        self:PaintRowMats(row, data.spellId) -- Layout + Material-Icons
+        self:PaintRowMats(row, data.spellId)
       elseif data.itemId then
         self:ClearRowMats(row)
-        layoutRowTexts(row, 40, false) -- Bosse/Loot: keine Fundort-Zeile
+        layoutRowTexts(row, 40, false)
         row.spellId = nil
+        row.createdItemId = nil
         row.itemId = data.itemId
+        if row.fundort then
+          row.fundort:SetText("")
+          row.fundort:Hide()
+        end
+        if row.expandBtn then
+          setExpandGlyph(row.expandBtn, state.expandedItemId == data.itemId)
+          row.expandBtn:Show()
+        end
         ns:RequestItem(data.itemId)
         local q = ns:ItemQuality(data.itemId)
         local qc = ns.QUALITY_COLORS[q] or ns.QUALITY_COLORS[1]
@@ -1309,6 +1817,12 @@ function UI:PaintItems()
         }) or ns:GetDropRateText(data.itemId)
         if not drop or drop == "" then drop = "Unbekannt" end
         local src = (data.groupName or "")
+        if isRecipeCategory(state.category) then src = groupDisplayName(src) or "" end
+        local meta = ns:ItemMeta(data.itemId)
+        local req = meta and tonumber(meta.reqLevel) or 0
+        if req > 0 then
+          src = src .. string.format("  |cff888888St. %d|r", req)
+        end
         src = src .. string.format("  |cff666666#%d|r", data.itemId)
         row.src:SetText(src)
         if not row.dropPct then
@@ -1324,34 +1838,30 @@ function UI:PaintItems()
           row.dropPct:SetText("|cffcccccc" .. drop .. "|r")
         end
         row.dropPct:Show()
-        -- keep name from overlapping percent
         row.name:SetPoint("RIGHT", row.dropPct, "LEFT", -8, 0)
         local fav = ns:IsFavourite(data.itemId)
         row.star.tex:SetVertexColor(fav and 1 or 0.35, fav and 0.82 or 0.35, fav and 0 or 0.35)
       else
         row:Hide()
-        row.itemId = nil
-        row.spellId = nil
-        self:ClearRowMats(row)
-        row.icon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark")
-        row.name:SetText("")
-        row.src:SetText("")
-        if row.fundort then row.fundort:SetText("") row.fundort:Hide() end
-        if row.dropPct then row.dropPct:Hide() end
       end
     else
       row:Hide()
       row.itemId = nil
       row.spellId = nil
+      row.createdItemId = nil
+      row.acqText = nil
+      row.acqTipLines = nil
+      if row.expandBtn then row.expandBtn:Hide() end
       self:ClearRowMats(row)
       row.icon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark")
+      row.icon:SetVertexColor(1, 1, 1, 1)
       row.name:SetText("")
       row.src:SetText("")
       if row.fundort then row.fundort:SetText("") row.fundort:Hide() end
     end
   end
   if contentScroll and state.rightMode == "items" then
-    contentScroll:SetScroll(state.itemOff, maxo, vr)
+    contentScroll:SetScroll(state.itemOff, maxo, math.max(1, fit))
   end
 end
 
@@ -1406,119 +1916,369 @@ function UI:OnItemInfo()
   end
 end
 
+local MATS_W, MATS_H = 320, 360
+local MATS_LINE_H = 28
+local MATS_POOL = 48
+
+local function saveMatsFramePos()
+  if not matsFrame then return end
+  local left, bottom = matsFrame:GetLeft(), matsFrame:GetBottom()
+  if not left or not bottom then return end
+  matsFrame:ClearAllPoints()
+  matsFrame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", left, bottom)
+  ns.db.matsFrame = { point = "BOTTOMLEFT", x = left, y = bottom }
+end
+
+local function applyMatsFramePos(f)
+  f:ClearAllPoints()
+  local mf = ns.db and ns.db.matsFrame
+  if mf and mf.point and type(mf.x) == "number" and type(mf.y) == "number" then
+    f:SetPoint(mf.point, UIParent, mf.point, mf.x, mf.y)
+  else
+    f:SetPoint("TOPLEFT", frame.content or frame, "TOPRIGHT", 8, -40)
+  end
+  if f.SetClampedToScreen then f:SetClampedToScreen(true) end
+end
+
+local function bindMatsIconChat(ic)
+  ic:RegisterForClicks("AnyUp")
+  ic:EnableMouse(true)
+  ic:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  ic:SetScript("OnClick", function(self)
+    if not IsModifiedClick("CHATLINK") then return end
+    -- Product / mat / recipe-scroll rows: always the item on this line.
+    -- (Created product must not inherit the craft spellId — that linked a spell.)
+    if self.itemId then
+      ns:InsertItemChatLink(self.itemId)
+      return
+    end
+    if self.spellId then
+      ns:InsertRecipeChatLink(self.spellId, self.createdItemId)
+    end
+  end)
+end
+
+local function matsAcquireLine(f)
+  f._lineN = (f._lineN or 0) + 1
+  local i = f._lineN
+  local row = f.lines[i]
+  if not row then
+    row = CreateFrame("Button", nil, f.scrollChild)
+    row:SetSize(MATS_W - 36, MATS_LINE_H)
+    row:RegisterForClicks("AnyUp")
+    row:EnableMouse(true)
+    row.icon = row:CreateTexture(nil, "ARTWORK")
+    row.icon:SetSize(22, 22)
+    row.icon:SetPoint("LEFT", 4, 0)
+    row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    row.name = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.name:SetPoint("LEFT", row.icon, "RIGHT", 6, 0)
+    row.name:SetPoint("RIGHT", -4, 0)
+    row.name:SetJustifyH("LEFT")
+    if row.name.SetWordWrap then row.name:SetWordWrap(false) end
+    row:Hide()
+    f.lines[i] = row
+  end
+  return row
+end
+
+local function matsHeader(f, text, y)
+  local row = matsAcquireLine(f)
+  row:ClearAllPoints()
+  row:SetPoint("TOPLEFT", 4, y)
+  row.icon:Hide()
+  row.name:SetPoint("LEFT", 4, 0)
+  row.name:SetText(text)
+  T.Text(row.name, T.ACCENT)
+  row.itemId = nil
+  row.spellId = nil
+  row.createdItemId = nil
+  row:SetScript("OnEnter", nil)
+  row:SetScript("OnClick", nil)
+  row:EnableMouse(false)
+  row:Show()
+  return y - (MATS_LINE_H - 4)
+end
+
+local function matsItemLine(f, itemId, label, y, spellIdForChat)
+  itemId = tonumber(itemId)
+  if not itemId or itemId <= 0 then return y end
+  ns:RequestItem(itemId)
+  local row = matsAcquireLine(f)
+  row:ClearAllPoints()
+  row:SetPoint("TOPLEFT", 4, y)
+  row.icon:Show()
+  row.icon:SetTexture(ns:ItemIcon(itemId))
+  row.name:ClearAllPoints()
+  row.name:SetPoint("LEFT", row.icon, "RIGHT", 6, 0)
+  row.name:SetPoint("RIGHT", -4, 0)
+  local nm = ns:ItemName(itemId)
+  row.name:SetText(label or nm)
+  T.Text(row.name, T.TEXT)
+  row.itemId = itemId
+  -- spellIdForChat kept only for non-item fallbacks; item click always links the item.
+  row.spellId = nil
+  row.createdItemId = itemId
+  row:EnableMouse(true)
+  row:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.itemId) end
+    GameTooltip:Show()
+  end)
+  bindMatsIconChat(row)
+  row:Show()
+  return y - MATS_LINE_H
+end
+
+local function matsTextLine(f, text, y, color)
+  local row = matsAcquireLine(f)
+  row:ClearAllPoints()
+  row:SetPoint("TOPLEFT", 4, y)
+  row.icon:Hide()
+  row.name:ClearAllPoints()
+  row.name:SetPoint("LEFT", 8, 0)
+  row.name:SetPoint("RIGHT", -4, 0)
+  row.name:SetText(text or "")
+  T.Text(row.name, color or T.DIM)
+  row.itemId = nil
+  row.spellId = nil
+  row.createdItemId = nil
+  row:SetScript("OnClick", nil)
+  -- no word wrap: long source lines are cut, the full text goes into the tooltip
+  row:EnableMouse(true)
+  row:SetScript("OnEnter", function(self)
+    if self.name.IsTruncated and not self.name:IsTruncated() then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(self.name:GetText() or "", 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  row:Show()
+  return y - (MATS_LINE_H - 6)
+end
+
+local MATS_WHEEL_STEP = 28
+local MATS_TITLE_H = 44
+local MATS_CHROME_H = MATS_TITLE_H + 12 -- header + 4 gap above the scroll area + 8 below
+
+local function matsScrollTo(f, v)
+  if not f or not f.scroll then return end
+  if f.scroll.UpdateScrollChildRect then f.scroll:UpdateScrollChildRect() end
+  local range = f.scroll:GetVerticalScrollRange() or 0
+  f.scroll:SetVerticalScroll(math.max(0, math.min(range, v or 0)))
+end
+
+local function matsOnWheel(_, delta)
+  if not matsFrame then return end
+  matsScrollTo(matsFrame, (matsFrame.scroll:GetVerticalScroll() or 0) - delta * MATS_WHEEL_STEP)
+end
+
+local function matsMaxHeight(f)
+  local screenH = UIParent:GetHeight() or 768
+  local us, fs = UIParent:GetEffectiveScale(), f:GetEffectiveScale()
+  if us and fs and fs > 0 then screenH = screenH * us / fs end
+  return math.max(220, math.floor(screenH * 0.75))
+end
+
 function UI:EnsureMatsFrame()
   if matsFrame then return matsFrame end
-  matsFrame = CreateFrame("Frame", "TOXIQLOOTMatsFrame", frame, "BackdropTemplate")
-  matsFrame:SetSize(300, 180)
-  -- Dock to the right of the content pane so the item list stays readable.
-  matsFrame:ClearAllPoints()
-  matsFrame:SetPoint("TOPLEFT", frame.content or frame, "TOPRIGHT", 8, -40)
+  matsFrame = CreateFrame("Frame", "TOXIQLOOTMatsFrame", UIParent, "BackdropTemplate")
+  matsFrame:SetSize(MATS_W, MATS_H)
   matsFrame:SetFrameStrata("DIALOG")
   matsFrame:SetClampedToScreen(true)
+  matsFrame:SetMovable(true)
+  matsFrame:EnableMouse(true)
   T.Paint(matsFrame, T.CARD, 0.98)
   matsFrame:Hide()
+  applyMatsFramePos(matsFrame)
+
+  -- Opaque header strip inset 1px so the backdrop edge stays visible around it.
+  matsFrame.titleBg = matsFrame:CreateTexture(nil, "BACKGROUND", nil, 2)
+  matsFrame.titleBg:SetPoint("TOPLEFT", 1, -1)
+  matsFrame.titleBg:SetPoint("TOPRIGHT", -1, -1)
+  matsFrame.titleBg:SetHeight(MATS_TITLE_H)
+  matsFrame.titleBg:SetColorTexture(T.SURFACE[1], T.SURFACE[2], T.SURFACE[3], 1)
+  matsFrame.titleTop = matsFrame:CreateTexture(nil, "ARTWORK")
+  matsFrame.titleTop:SetPoint("TOPLEFT", matsFrame.titleBg, "TOPLEFT", 0, 0)
+  matsFrame.titleTop:SetPoint("TOPRIGHT", matsFrame.titleBg, "TOPRIGHT", 0, 0)
+  matsFrame.titleTop:SetHeight(1)
+  matsFrame.titleTop:SetColorTexture(T.RAISED[1] + 0.08, T.RAISED[2] + 0.08, T.RAISED[3] + 0.08, 1)
+  matsFrame.titleLine = matsFrame:CreateTexture(nil, "ARTWORK")
+  matsFrame.titleLine:SetPoint("TOPLEFT", matsFrame.titleBg, "BOTTOMLEFT", 0, 0)
+  matsFrame.titleLine:SetPoint("TOPRIGHT", matsFrame.titleBg, "BOTTOMRIGHT", 0, 0)
+  matsFrame.titleLine:SetHeight(1)
+  matsFrame.titleLine:SetColorTexture(T.BORDER[1], T.BORDER[2], T.BORDER[3], 1)
+
+  matsFrame.titleBar = CreateFrame("Frame", nil, matsFrame)
+  matsFrame.titleBar:SetPoint("TOPLEFT", 0, 0)
+  matsFrame.titleBar:SetPoint("TOPRIGHT", -28, 0)
+  matsFrame.titleBar:SetHeight(MATS_TITLE_H)
+  matsFrame.titleBar:EnableMouse(true)
+  matsFrame.titleBar:RegisterForDrag("LeftButton")
+  matsFrame.titleBar:SetScript("OnDragStart", function()
+    matsFrame:StartMoving()
+  end)
+  matsFrame.titleBar:SetScript("OnDragStop", function()
+    matsFrame:StopMovingOrSizing()
+    saveMatsFramePos()
+  end)
+
   matsFrame.title = matsFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
   matsFrame.title:SetPoint("TOPLEFT", 12, -10)
+  matsFrame.title:SetPoint("RIGHT", matsFrame.titleBar, "RIGHT", -4, 0)
+  matsFrame.title:SetJustifyH("LEFT")
   T.Text(matsFrame.title, T.TITLE)
   matsFrame.sub = matsFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   matsFrame.sub:SetPoint("TOPLEFT", 12, -28)
+  matsFrame.sub:SetPoint("RIGHT", -12, 0)
+  matsFrame.sub:SetJustifyH("LEFT")
   T.Text(matsFrame.sub, T.DIM)
-  matsFrame.source = matsFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  matsFrame.source:SetPoint("BOTTOMLEFT", 12, 12)
-  matsFrame.source:SetPoint("BOTTOMRIGHT", -12, 12)
-  matsFrame.source:SetJustifyH("LEFT")
-  T.Text(matsFrame.source, T.DIM)
+
   matsFrame.close = CreateFrame("Button", nil, matsFrame, "BackdropTemplate")
   matsFrame.close:SetSize(22, 22)
   matsFrame.close:SetPoint("TOPRIGHT", -8, -8)
-  T.Paint(matsFrame.close, T.SURFACE, 1)
+  T.Paint(matsFrame.close, T.RAISED, 1)
   matsFrame.close.text = matsFrame.close:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   matsFrame.close.text:SetPoint("CENTER")
   matsFrame.close.text:SetText("X")
   matsFrame.close:SetScript("OnClick", function() matsFrame:Hide() end)
+
+  matsFrame.scroll = CreateFrame("ScrollFrame", nil, matsFrame)
+  matsFrame.scroll:SetPoint("TOPLEFT", 8, -(MATS_TITLE_H + 4))
+  matsFrame.scroll:SetPoint("BOTTOMRIGHT", -8, 8)
+  matsFrame.scrollChild = CreateFrame("Frame", nil, matsFrame.scroll)
+  matsFrame.scrollChild:SetSize(MATS_W - 24, 200)
+  matsFrame.scroll:SetScrollChild(matsFrame.scrollChild)
+  matsFrame:EnableMouseWheel(true)
+  matsFrame:SetScript("OnMouseWheel", matsOnWheel)
+  matsFrame.scroll:EnableMouseWheel(true)
+  matsFrame.scroll:SetScript("OnMouseWheel", matsOnWheel)
+  matsFrame.close:SetFrameLevel(matsFrame.titleBar:GetFrameLevel() + 2)
+  matsFrame.lines = {}
+  matsFrame._lineN = 0
+  -- legacy empty icons table so older refresh paths do not nil-index
   matsFrame.icons = {}
-  for i = 1, 8 do
-    local ic = CreateFrame("Button", nil, matsFrame)
-    ic:SetSize(32, 32)
-    ic:SetPoint("TOPLEFT", 12 + (i - 1) * 38, -56)
-    ic.tex = ic:CreateTexture(nil, "ARTWORK")
-    ic.tex:SetAllPoints()
-    ic.count = ic:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
-    ic.count:SetPoint("BOTTOMRIGHT", 0, 0)
-    ic:Hide()
-    matsFrame.icons[i] = ic
-  end
   return matsFrame
 end
 
 function UI:RefreshMatsFrame()
   if not matsFrame or not matsFrame.spellId then return end
-  UI:ShowProfessionMats(matsFrame.spellId, true)
+  UI:ShowProfessionMats(matsFrame.spellId, true, matsFrame.fallbackCreatedItemId)
 end
 
-function UI:ShowProfessionMats(spellId, quiet)
+function UI:ShowProfessionMats(spellId, quiet, fallbackCreatedItemId)
   local info = ns:ProfessionMats(spellId)
   local f = self:EnsureMatsFrame()
+  local recipeChanged = (f.spellId ~= spellId)
   f.spellId = spellId
+  local fallbackCreated = tonumber(fallbackCreatedItemId)
+  if fallbackCreated and fallbackCreated <= 0 then fallbackCreated = nil end
+  if fallbackCreated then
+    f.fallbackCreatedItemId = fallbackCreated
+  elseif recipeChanged then
+    -- New recipe without a created item must not keep the previous craft's item.
+    f.fallbackCreatedItemId = nil
+  end
+  fallbackCreated = tonumber(f.fallbackCreatedItemId)
+  if fallbackCreated and fallbackCreated <= 0 then fallbackCreated = nil end
+
   f.title:SetText(ns:ProfessionSpellName(spellId))
-  f.sub:SetText(info and info.skill or L("PROF_DETAIL", "Rezept-Details"))
-  local srcBits = {}
-  if info and info.recipeItemId then
-    ns:RequestItem(info.recipeItemId)
-    table.insert(srcBits, "Rezeptgegenstand #" .. info.recipeItemId)
-    local sources = ns:GetItemSources(info.recipeItemId)
-    if sources and #sources > 0 then
-      for i = 1, math.min(3, #sources) do
-        local s = sources[i]
-        table.insert(srcBits, (s.entryName or "?") .. " › " .. (s.groupName or "?"))
+  if info and info.skill then
+    f.sub:SetText(info.skill)
+  elseif not info then
+    f.sub:SetText(L("PROF_NO_DB", "Keine Materialdaten in ProfessionDB"))
+  else
+    f.sub:SetText(L("PROF_DETAIL", "Rezept-Details"))
+  end
+
+  for i = 1, #(f.lines or {}) do
+    f.lines[i]:Hide()
+  end
+  f._lineN = 0
+  local y = -2
+
+  -- A. Created item (Shift-chat = item link, never the craft spell)
+  y = matsHeader(f, L("PROF_SEC_CREATED", "Hergestellter Gegenstand"), y)
+  local createdId = (info and info.createdItemId) or fallbackCreated
+  if createdId and createdId > 0 then
+    local qty = (info and info.qty and info.qty > 1) and (" ×" .. tostring(info.qty)) or ""
+    y = matsItemLine(f, createdId, ns:ItemName(createdId) .. qty .. "  |cff666666#" .. createdId .. "|r", y, nil)
+  else
+    y = matsTextLine(f, L("PROF_NO_CREATED", "Kein hergestellter Gegenstand (z. B. Verzauberung)."), y)
+  end
+
+  -- B. Materials
+  y = matsHeader(f, L("PROF_SEC_MATS", "Benötigte Materialien"), y)
+  local mats = info and info.mats or {}
+  if #mats == 0 then
+    y = matsTextLine(f, L("PROF_NO_MATS", "Keine Materialien in ProfessionDB."), y)
+  else
+    for mi = 1, #mats do
+      local m = mats[mi]
+      y = matsItemLine(f, m.itemId, string.format("%dx %s  |cff666666#%d|r", m.count or 1, ns:ItemName(m.itemId), m.itemId), y, nil)
+    end
+  end
+
+  -- C. Recipe item
+  y = matsHeader(f, L("PROF_SEC_RECIPE", "Rezept"), y)
+  local recipeId = info and info.recipeItemId
+  if recipeId and recipeId > 0 then
+    y = matsItemLine(f, recipeId, ns:ItemName(recipeId) .. "  |cff666666#" .. recipeId .. "|r", y, nil)
+    if info and info.skill then
+      y = matsTextLine(f, info.skill, y, T.DIM)
+    end
+    local srcLines = ns.GetRecipeSourceLines and ns:GetRecipeSourceLines(spellId)
+    if srcLines and #srcLines > 0 then
+      for si = 1, math.min(6, #srcLines) do
+        y = matsTextLine(f, srcLines[si], y, FUNDORT_YELLOW)
+      end
+      if #srcLines > 6 then
+        y = matsTextLine(f, string.format("(+%d weitere Quellen)", #srcLines - 6), y)
       end
     else
-      table.insert(srcBits, L("RECIPE_SOURCE_UNKNOWN", "Rezeptfundort: unbekannt / Lehrer"))
+      y = matsTextLine(f, L("RECIPE_SOURCE_UNKNOWN", "Rezeptfundort: unbekannt"), y)
     end
   else
-    table.insert(srcBits, L("RECIPE_TRAINER", "Typischerweise Berufslehrer / bereits bekannt"))
-  end
-  f.source:SetText(table.concat(srcBits, "  ·  "))
-  for i = 1, 8 do
-    local ic = f.icons[i]
-    ic:Hide()
-    ic:SetScript("OnEnter", nil)
-  end
-  local slot = 1
-  if info and info.createdItemId then
-    local ic = f.icons[slot]
-    ns:RequestItem(info.createdItemId)
-    ic.tex:SetTexture(ns:ItemIcon(info.createdItemId))
-    ic.count:SetText(info.qty and info.qty > 1 and tostring(info.qty) or "")
-    ic.itemId = info.createdItemId
-    ic:Show()
-    ic:SetScript("OnEnter", function(self)
-      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-      if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.itemId) end
-      GameTooltip:Show()
-    end)
-    ic:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    slot = slot + 1
-  end
-  if info then
-    for _, mrow in ipairs(info.mats or {}) do
-      if slot > 8 then break end
-      local ic = f.icons[slot]
-      ns:RequestItem(mrow.itemId)
-      ic.tex:SetTexture(ns:ItemIcon(mrow.itemId))
-      ic.count:SetText(tostring(mrow.count or 1))
-      ic.itemId = mrow.itemId
-      ic:Show()
-      ic:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.itemId) end
-        GameTooltip:Show()
-      end)
-      ic:SetScript("OnLeave", function() GameTooltip:Hide() end)
-      slot = slot + 1
+    local srcLines = ns.GetRecipeSourceLines and ns:GetRecipeSourceLines(spellId)
+    local trainerHint = false
+    if srcLines then
+      for si = 1, #srcLines do
+        local ln = srcLines[si] or ""
+        if ln:find("Lehrer", 1, true) or ln:find("Mit Beruf erlernt", 1, true) then
+          trainerHint = true
+          break
+        end
+      end
+    end
+    if trainerHint then
+      y = matsTextLine(f, L("PROF_TRAINER", "Beim Lehrer erlernbar / kein separater Rezeptgegenstand."), y)
+    else
+      y = matsTextLine(f, L("PROF_NO_RECIPE_ITEM", "Kein separater Rezeptgegenstand bekannt."), y)
+    end
+    if srcLines then
+      for si = 1, math.min(4, #srcLines) do
+        y = matsTextLine(f, srcLines[si], y, FUNDORT_YELLOW)
+      end
     end
   end
-  if not quiet then f:Show() end
+
+  local contentH = math.max(120, -y + 8)
+  f.scrollChild:SetHeight(contentH)
+  -- grow up to 75% of the screen first; only taller content scrolls
+  local wantH = math.min(matsMaxHeight(f), math.max(220, contentH + MATS_CHROME_H))
+  f:SetHeight(wantH)
+  -- backdrop edges are not re-laid out reliably on resize; repaint keeps the 1px top edge
+  T.Paint(f, T.CARD, 0.98)
+  if not quiet then
+    applyMatsFramePos(f)
+    f:Show()
+  end
+  -- new recipe / explicit open starts at the top; quiet item-info refreshes keep (clamped) position
+  if recipeChanged or not quiet then
+    matsScrollTo(f, 0)
+  else
+    matsScrollTo(f, f.scroll:GetVerticalScroll() or 0)
+  end
 end
 
 -- Fraktionsblick (Services/Faction.lua): filtering lives in ns.FilterRows / ns.GetEntryGroups;
@@ -1547,6 +2307,7 @@ end
 local toggleCore = UI.Toggle
 function UI:Toggle()
   toggleCore(self)
+  if frame and not frame:IsShown() and matsFrame then matsFrame:Hide() end
   if frame and frame.factionBtn and frame:IsShown() and ns.FactionViewLabel then
     frame.factionBtn.text:SetText(ns:FactionViewLabel())
   end

@@ -85,6 +85,8 @@ local function npcLabel(id, r, withZone)
   local name = r and r.n
   local zone = withZone and r and zoneName(r.m) or nil
   if name and zone then return string.format("%s (#%d, %s)", name, id, zone) end
+  -- withZone requested but no uiMapId in RecipeSourceNpcs: say so (never invent a zone)
+  if name and withZone then return string.format("%s (#%d, Ort unbekannt)", name, id) end
   if name then return string.format("%s (#%d)", name, id) end
   return "NPC #" .. id
 end

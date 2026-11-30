@@ -1,0 +1,169 @@
+{
+  "professions": {
+    "Alchemy": {
+      "groups": 13,
+      "spells_unique": 202,
+      "rows": 202,
+      "catchall": {
+        "unbekannt_wirkung": 21
+      },
+      "catchall_total": 21
+    },
+    "Blacksmithing": {
+      "groups": 34,
+      "spells_unique": 512,
+      "rows": 512,
+      "catchall": {
+        "unbekannt_wirkung": 72
+      },
+      "catchall_total": 72
+    },
+    "Cooking": {
+      "groups": 17,
+      "spells_unique": 133,
+      "rows": 133,
+      "catchall": {
+        "unbekannt_wirkung": 3
+      },
+      "catchall_total": 3
+    },
+    "Enchanting": {
+      "groups": 21,
+      "spells_unique": 262,
+      "rows": 262,
+      "catchall": {
+        "unbekannt_wirkung": 22
+      },
+      "catchall_total": 22
+    },
+    "Engineering": {
+      "groups": 17,
+      "spells_unique": 275,
+      "rows": 275,
+      "catchall": {
+        "unbekannt_wirkung": 29
+      },
+      "catchall_total": 29
+    },
+    "FirstAid": {
+      "groups": 4,
+      "spells_unique": 32,
+      "rows": 32,
+      "catchall": {},
+      "catchall_total": 0
+    },
+    "Fishing": {
+      "groups": 1,
+      "spells_unique": 3,
+      "rows": 3,
+      "catchall": {},
+      "catchall_total": 0
+    },
+    "Herbalism": {
+      "groups": 1,
+      "spells_unique": 3,
+      "rows": 3,
+      "catchall": {},
+      "catchall_total": 0
+    },
+    "Leatherworking": {
+      "groups": 26,
+      "spells_unique": 593,
+      "rows": 593,
+      "catchall": {
+        "unbekannt_wirkung": 79
+      },
+      "catchall_total": 79
+    },
+    "Mining": {
+      "groups": 3,
+      "spells_unique": 18,
+      "rows": 18,
+      "catchall": {
+        "unbekannt_wirkung": 1
+      },
+      "catchall_total": 1
+    },
+    "RoguePoisons": {
+      "groups": 1,
+      "spells_unique": 26,
+      "rows": 26,
+      "catchall": {},
+      "catchall_total": 0
+    },
+    "Skinning": {
+      "groups": 1,
+      "spells_unique": 3,
+      "rows": 3,
+      "catchall": {},
+      "catchall_total": 0
+    },
+    "Tailoring": {
+      "groups": 18,
+      "spells_unique": 471,
+      "rows": 471,
+      "catchall": {
+        "unbekannt_wirkung": 50
+      },
+      "catchall_total": 50
+    }
+  },
+  "lw6": {
+    "16650": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_chestguards"
+    ],
+    "16661": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_gauntlets"
+    ],
+    "16728": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_helmets"
+    ],
+    "16746": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_chestguards"
+    ],
+    "23628": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_belts"
+    ],
+    "23629": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_boots"
+    ]
+  },
+  "cross_prof_duplicates": 7,
+  "cross_prof_duplicates_sample": {
+    "16650": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_chestguards"
+    ],
+    "16661": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_gauntlets"
+    ],
+    "16728": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_helmets"
+    ],
+    "16746": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_chestguards"
+    ],
+    "23628": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_belts"
+    ],
+    "23629": [
+      "Blacksmithing/unbekannt_wirkung",
+      "Leatherworking/mail_boots"
+    ],
+    "461692": [
+      "Leatherworking/unbekannt_wirkung",
+      "Tailoring/unbekannt_wirkung"
+    ]
+  },
+  "all_spells": 2526
+}

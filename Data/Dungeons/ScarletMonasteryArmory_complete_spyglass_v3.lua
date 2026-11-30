@@ -1,0 +1,88 @@
+-- Remapped npcId from Spyglass contribute (v3). npcId=creature when known; spyglassBossId=internal. Still candidate.
+--[[
+  TOXIQLOOT dungeon/raid module – Spyglass MIT merge v2.
+  tools/merge_spyglass_loot_v2_2026_11_22.py
+  Base: ScarletMonasteryArmory_complete.lua; Spyglass: scarlet_monastery_armory.lua
+  Spyglass: MIT License (Karl-HeinzSchneider/WoW-Spyglass).
+]]
+
+local R = TOXIQLOOT.Registry
+R:Add({
+  id = "ScarletMonasteryArmory",
+  category = "dungeons",
+  name = "Scharlachrotes Kloster - Waffenkammer",
+  level = {32, 42},
+  status = "confirmed",
+  source = "AtlasLoot Classic Forever (GPLv2) + Spyglass MIT",
+  groups = {
+    {
+      id = "herod",
+      name = "Herod",
+      status = "confirmed",
+      npcId = 3975,
+      spyglassBossId = 448,
+      idKind = "npc_from_spyglass_contribute",
+      npcProvenance = "spyglass",
+      npcNote = "name-match only; not independently verified",,
+      npcTrust = "candidate",
+      items = {
+        { itemId = 7719, status = "confirmed" },
+        { itemId = 7718, status = "confirmed" },
+        { itemId = 10330, status = "confirmed" },
+        { itemId = 7717, status = "confirmed" },
+        { itemId = 274295, status = "confirmed", provenance = "spyglass" },
+        { itemId = 251398, status = "confirmed", provenance = "spyglass" },
+        { itemId = 251399, status = "confirmed", provenance = "spyglass" },
+        { itemId = 251400, status = "confirmed", provenance = "spyglass" },
+        { itemId = 251401, status = "confirmed", provenance = "spyglass" },
+        { itemId = 251402, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252843, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252844, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252845, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252846, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252847, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252896, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252897, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252898, status = "confirmed", provenance = "spyglass" },
+        { itemId = 252899, status = "confirmed", provenance = "spyglass" },
+        { itemId = 254038, status = "confirmed", provenance = "spyglass" },
+        { itemId = 254040, status = "confirmed", provenance = "spyglass" },
+        { itemId = 254042, status = "confirmed", provenance = "spyglass" },
+        { itemId = 254044, status = "confirmed", provenance = "spyglass" },
+        { itemId = 254046, status = "confirmed", provenance = "spyglass" },
+        { itemId = 254048, status = "confirmed", provenance = "spyglass" },
+      },
+    },
+    {
+      id = "trash",
+      name = "Trash",
+      status = "confirmed",
+      items = {
+        { itemId = 5819, status = "confirmed" },
+        { itemId = 7755, status = "confirmed" },
+        { itemId = 7727, status = "confirmed" },
+        { itemId = 7728, status = "confirmed" },
+        { itemId = 7759, status = "confirmed" },
+        { itemId = 7754, status = "confirmed" },
+        { itemId = 10332, status = "confirmed" },
+        { itemId = 1992, status = "confirmed" },
+        { itemId = 2262, status = "confirmed" },
+        { itemId = 7787, status = "confirmed" },
+        { itemId = 7729, status = "confirmed" },
+        { itemId = 7761, status = "confirmed" },
+        { itemId = 7752, status = "confirmed" },
+        { itemId = 8226, status = "confirmed" },
+        { itemId = 7786, status = "confirmed" },
+        { itemId = 5756, status = "confirmed" },
+        { itemId = 7736, status = "confirmed" },
+        { itemId = 8225, status = "confirmed" },
+        { itemId = 7753, status = "confirmed" },
+        { itemId = 7730, status = "confirmed" },
+        { itemId = 7757, status = "confirmed" },
+        { itemId = 10333, status = "confirmed" },
+        { itemId = 10329, status = "confirmed" },
+        { itemId = 23192, status = "confirmed" },
+      },
+    },
+  },
+})

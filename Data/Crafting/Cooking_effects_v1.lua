@@ -1,7 +1,9 @@
---[[ TOXIQLOOT Kochkunst – Forever SpellEffect categories via Spyglass (MIT).
-  Source: Spyglass db/generated/recipes (wago SkillLineAbility/SpellEffect, 1.60.1.70938).
-  tools/rebuild_professions_spyglass_effects_v1_2026_11_22.py
-  Primary category only (client category). Multi-stat tags: ProfessionEffectTags_v1.lua
+--[[ TOXIQLOOT Kochkunst – Forever SkillLine categories (v2 rebuild, 2026-11-26).
+  Spyglass db/generated/recipes (MIT, wago 1.60.1.70938) + Wago SkillLineAbility/
+  TradeSkillCategory 1.60.1.71037 for spells Spyglass does not export.
+  tools/rebuild_professions_spyglass_effects_v2_2026_11_26.py
+  One profession per spellId (Spyglass/SkillLineAbility SkillLine).
+  Multi-stat tags: ProfessionEffectTags_v1.lua
 ]]
 
 local R = TOXIQLOOT.Registry
@@ -10,7 +12,7 @@ R:Add({
   category = "crafting",
   name = "Kochkunst",
   status = "confirmed",
-  source = "Spyglass Forever SkillLine categories (SpellEffect)",
+  source = "Spyglass Forever SkillLine categories + Wago SkillLineAbility/TradeSkillCategory",
   groups = {
     {
       id = "camping",
@@ -27,22 +29,6 @@ R:Add({
       },
     },
     {
-      id = "category_2594",
-      name = "Weitere Rezepte (ohne Kategoriebezeichnung)",
-      status = "confirmed",
-      spyglassCategoryId = 2594,
-      effectLabelEn = "Category 2594",
-      items = {
-        { spellId = 1225758, status = "confirmed", itemId = 238637, minSkill = 250, effectCategoryId = 2594 },
-        { spellId = 1225759, status = "confirmed", itemId = 238638, minSkill = 250, effectCategoryId = 2594 },
-        { spellId = 1225760, status = "confirmed", itemId = 238639, minSkill = 250, effectCategoryId = 2594 },
-        { spellId = 1225762, status = "confirmed", itemId = 238641, minSkill = 280, effectCategoryId = 2594 },
-        { spellId = 1225763, status = "confirmed", itemId = 238642, minSkill = 280, effectCategoryId = 2594 },
-        { spellId = 470359, status = "confirmed", itemId = 232436, minSkill = 300, effectCategoryId = 2594 },
-        { spellId = 470370, status = "confirmed", itemId = 232438, minSkill = 300, effectCategoryId = 2594 },
-      },
-    },
-    {
       id = "everyday_meals",
       name = "Alltagsgerichte",
       status = "confirmed",
@@ -53,6 +39,7 @@ R:Add({
         { spellId = 6499, status = "confirmed", itemId = 5525, minSkill = 1, effectCategoryId = 2632 },
         { spellId = 6500, status = "confirmed", itemId = 5527, minSkill = 1, effectCategoryId = 2632 },
         { spellId = 21175, status = "confirmed", itemId = 17222, minSkill = 1, effectCategoryId = 2632 },
+        { spellId = 1255241, status = "confirmed", itemId = 252683, minSkill = 1, effectCategoryId = 2632 },
         { spellId = 6412, status = "confirmed", itemId = 5472, minSkill = 10, effectCategoryId = 2632 },
         { spellId = 6417, status = "confirmed", itemId = 5478, minSkill = 90, effectCategoryId = 2632 },
         { spellId = 6501, status = "confirmed", itemId = 5526, minSkill = 90, effectCategoryId = 2632 },
@@ -63,6 +50,27 @@ R:Add({
         { spellId = 15906, status = "confirmed", itemId = 12217, minSkill = 200, effectCategoryId = 2632 },
         { spellId = 20626, status = "confirmed", itemId = 16766, minSkill = 225, effectCategoryId = 2632 },
         { spellId = 1250158, status = "confirmed", itemId = 250081, minSkill = 275, effectCategoryId = 2632 },
+      },
+    },
+    {
+      id = "stamina_food",
+      name = "Ausdauer",
+      status = "confirmed",
+      spyglassCategoryId = 2640,
+      effectLabelEn = "Stamina Food",
+      items = {
+        { spellId = 8604, status = "confirmed", itemId = 6888, minSkill = 1, effectCategoryId = 2640 },
+        { spellId = 1270633, status = "confirmed", itemId = 263509, minSkill = 25, effectCategoryId = 2640 },
+        { spellId = 6414, status = "confirmed", itemId = 5474, minSkill = 35, effectCategoryId = 2640 },
+        { spellId = 1250157, status = "confirmed", itemId = 250080, minSkill = 75, effectCategoryId = 2640 },
+        { spellId = 3372, status = "confirmed", itemId = 3663, minSkill = 90, effectCategoryId = 2640 },
+        { spellId = 6418, status = "confirmed", itemId = 5479, minSkill = 100, effectCategoryId = 2640 },
+        { spellId = 3377, status = "confirmed", itemId = 3666, minSkill = 110, effectCategoryId = 2640 },
+        { spellId = 3376, status = "confirmed", itemId = 3665, minSkill = 130, effectCategoryId = 2640 },
+        { spellId = 1250155, status = "confirmed", itemId = 250078, minSkill = 175, effectCategoryId = 2640 },
+        { spellId = 15910, status = "confirmed", itemId = 12215, minSkill = 200, effectCategoryId = 2640 },
+        { spellId = 15933, status = "confirmed", itemId = 12218, minSkill = 225, effectCategoryId = 2640 },
+        { spellId = 1250145, status = "confirmed", itemId = 250068, minSkill = 275, effectCategoryId = 2640 },
       },
     },
     {
@@ -138,56 +146,6 @@ R:Add({
       },
     },
     {
-      id = "miscellaneous_cuisines",
-      name = "Sonstige Gerichte",
-      status = "confirmed",
-      spyglassCategoryId = 2636,
-      effectLabelEn = "Miscellaneous Cuisines",
-      items = {
-        { spellId = 13028, status = "confirmed", itemId = 10841, minSkill = 1, effectCategoryId = 2636 },
-        { spellId = 6413, status = "confirmed", itemId = 5473, minSkill = 20, effectCategoryId = 2636 },
-        { spellId = 1270635, status = "confirmed", itemId = 263512, minSkill = 35, effectCategoryId = 2636 },
-        { spellId = 9513, status = "confirmed", itemId = 7676, minSkill = 60, effectCategoryId = 2636 },
-        { spellId = 2543, status = "confirmed", itemId = 733, minSkill = 75, effectCategoryId = 2636 },
-        { spellId = 8238, status = "confirmed", itemId = 6657, minSkill = 85, effectCategoryId = 2636 },
-        { spellId = 1252566, status = "confirmed", itemId = 251525, minSkill = 85, effectCategoryId = 2636 },
-        { spellId = 1294014, status = "confirmed", itemId = 267341, minSkill = 275, effectCategoryId = 2636 },
-        { spellId = 25659, status = "confirmed", itemId = 21023, minSkill = 300, effectCategoryId = 2636 },
-      },
-    },
-    {
-      id = "winter_veil_treats",
-      name = "Winterhauch",
-      status = "confirmed",
-      spyglassCategoryId = 2638,
-      effectLabelEn = "Winter Veil Treats",
-      items = {
-        { spellId = 21143, status = "confirmed", itemId = 17197, minSkill = 1, effectCategoryId = 2638 },
-        { spellId = 21144, status = "confirmed", itemId = 17198, minSkill = 35, effectCategoryId = 2638 },
-      },
-    },
-    {
-      id = "stamina_food",
-      name = "Ausdauer",
-      status = "confirmed",
-      spyglassCategoryId = 2640,
-      effectLabelEn = "Stamina Food",
-      items = {
-        { spellId = 8604, status = "confirmed", itemId = 6888, minSkill = 1, effectCategoryId = 2640 },
-        { spellId = 1270633, status = "confirmed", itemId = 263509, minSkill = 25, effectCategoryId = 2640 },
-        { spellId = 6414, status = "confirmed", itemId = 5474, minSkill = 35, effectCategoryId = 2640 },
-        { spellId = 1250157, status = "confirmed", itemId = 250080, minSkill = 75, effectCategoryId = 2640 },
-        { spellId = 3372, status = "confirmed", itemId = 3663, minSkill = 90, effectCategoryId = 2640 },
-        { spellId = 6418, status = "confirmed", itemId = 5479, minSkill = 100, effectCategoryId = 2640 },
-        { spellId = 3377, status = "confirmed", itemId = 3666, minSkill = 110, effectCategoryId = 2640 },
-        { spellId = 3376, status = "confirmed", itemId = 3665, minSkill = 130, effectCategoryId = 2640 },
-        { spellId = 1250155, status = "confirmed", itemId = 250078, minSkill = 175, effectCategoryId = 2640 },
-        { spellId = 15910, status = "confirmed", itemId = 12215, minSkill = 200, effectCategoryId = 2640 },
-        { spellId = 15933, status = "confirmed", itemId = 12218, minSkill = 225, effectCategoryId = 2640 },
-        { spellId = 1250145, status = "confirmed", itemId = 250068, minSkill = 275, effectCategoryId = 2640 },
-      },
-    },
-    {
       id = "spell_damage_food",
       name = "Zauberschaden",
       status = "confirmed",
@@ -205,17 +163,6 @@ R:Add({
       },
     },
     {
-      id = "combat_prowess_food",
-      name = "Kampfwerte",
-      status = "confirmed",
-      spyglassCategoryId = 2642,
-      effectLabelEn = "Combat Prowess Food",
-      items = {
-        { spellId = 18240, status = "confirmed", itemId = 13928, minSkill = 240, effectCategoryId = 2642 },
-        { spellId = 18242, status = "confirmed", itemId = 13929, minSkill = 240, effectCategoryId = 2642 },
-      },
-    },
-    {
       id = "attack_power_food",
       name = "Angriffskraft",
       status = "confirmed",
@@ -229,6 +176,27 @@ R:Add({
         { spellId = 18239, status = "confirmed", itemId = 13927, minSkill = 225, effectCategoryId = 2643 },
         { spellId = 18244, status = "confirmed", itemId = 13932, minSkill = 250, effectCategoryId = 2643 },
         { spellId = 18246, status = "confirmed", itemId = 13934, minSkill = 275, effectCategoryId = 2643 },
+      },
+    },
+    {
+      id = "combat_prowess_food",
+      name = "Kampfwerte",
+      status = "confirmed",
+      spyglassCategoryId = 2642,
+      effectLabelEn = "Combat Prowess Food",
+      items = {
+        { spellId = 18240, status = "confirmed", itemId = 13928, minSkill = 240, effectCategoryId = 2642 },
+        { spellId = 18242, status = "confirmed", itemId = 13929, minSkill = 240, effectCategoryId = 2642 },
+      },
+    },
+    {
+      id = "armor_food",
+      name = "Rüstung",
+      status = "confirmed",
+      spyglassCategoryId = 2771,
+      effectLabelEn = "Armor Food",
+      items = {
+        { spellId = 1319313, status = "confirmed", itemId = 286152, minSkill = 225, effectCategoryId = 2771 },
       },
     },
     {
@@ -277,13 +245,50 @@ R:Add({
       },
     },
     {
-      id = "armor_food",
-      name = "Rüstung",
+      id = "miscellaneous_cuisines",
+      name = "Sonstige Gerichte",
       status = "confirmed",
-      spyglassCategoryId = 2771,
-      effectLabelEn = "Armor Food",
+      spyglassCategoryId = 2636,
+      effectLabelEn = "Miscellaneous Cuisines",
       items = {
-        { spellId = 1319313, status = "confirmed", itemId = 286152, minSkill = 225, effectCategoryId = 2771 },
+        { spellId = 13028, status = "confirmed", itemId = 10841, minSkill = 1, effectCategoryId = 2636 },
+        { spellId = 1270632, status = "confirmed", itemId = 263507, minSkill = 1, effectCategoryId = 2636 },
+        { spellId = 6413, status = "confirmed", itemId = 5473, minSkill = 20, effectCategoryId = 2636 },
+        { spellId = 1270635, status = "confirmed", itemId = 263512, minSkill = 35, effectCategoryId = 2636 },
+        { spellId = 9513, status = "confirmed", itemId = 7676, minSkill = 60, effectCategoryId = 2636 },
+        { spellId = 2543, status = "confirmed", itemId = 733, minSkill = 75, effectCategoryId = 2636 },
+        { spellId = 8238, status = "confirmed", itemId = 6657, minSkill = 85, effectCategoryId = 2636 },
+        { spellId = 1252566, status = "confirmed", itemId = 251525, minSkill = 85, effectCategoryId = 2636 },
+        { spellId = 1294014, status = "confirmed", itemId = 267341, minSkill = 275, effectCategoryId = 2636 },
+        { spellId = 25659, status = "confirmed", itemId = 21023, minSkill = 300, effectCategoryId = 2636 },
+      },
+    },
+    {
+      id = "winter_veil_treats",
+      name = "Winterhauch",
+      status = "confirmed",
+      spyglassCategoryId = 2638,
+      effectLabelEn = "Winter Veil Treats",
+      items = {
+        { spellId = 21143, status = "confirmed", itemId = 17197, minSkill = 1, effectCategoryId = 2638 },
+        { spellId = 21144, status = "confirmed", itemId = 17198, minSkill = 35, effectCategoryId = 2638 },
+      },
+    },
+    {
+      id = "season_of_discovery",
+      name = "Saison der Entdeckungen",
+      status = "confirmed",
+      spyglassCategoryId = 2594,
+      effectLabelEn = "SEASON OF DISCOVERY",
+      categorySource = "wago:TradeSkillCategory",
+      items = {
+        { spellId = 1225758, status = "confirmed", itemId = 238637, minSkill = 250, effectCategoryId = 2594 },
+        { spellId = 1225759, status = "confirmed", itemId = 238638, minSkill = 250, effectCategoryId = 2594 },
+        { spellId = 1225760, status = "confirmed", itemId = 238639, minSkill = 250, effectCategoryId = 2594 },
+        { spellId = 1225762, status = "confirmed", itemId = 238641, minSkill = 280, effectCategoryId = 2594 },
+        { spellId = 1225763, status = "confirmed", itemId = 238642, minSkill = 280, effectCategoryId = 2594 },
+        { spellId = 470359, status = "confirmed", itemId = 232436, minSkill = 300, effectCategoryId = 2594 },
+        { spellId = 470370, status = "confirmed", itemId = 232438, minSkill = 300, effectCategoryId = 2594 },
       },
     },
     {
@@ -292,9 +297,7 @@ R:Add({
       status = "confirmed",
       effectLabelEn = "Unknown",
       items = {
-        { spellId = 818, status = "confirmed" },
-        { spellId = 1255241, status = "confirmed" },
-        { spellId = 1270632, status = "confirmed" },
+        { spellId = 818, status = "confirmed", minSkill = 1 },
       },
     },
   },

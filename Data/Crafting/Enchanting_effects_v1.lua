@@ -1,7 +1,9 @@
---[[ TOXIQLOOT Verzauberkunst – Forever SpellEffect categories via Spyglass (MIT).
-  Source: Spyglass db/generated/recipes (wago SkillLineAbility/SpellEffect, 1.60.1.70938).
-  tools/rebuild_professions_spyglass_effects_v1_2026_11_22.py
-  Primary category only (client category). Multi-stat tags: ProfessionEffectTags_v1.lua
+--[[ TOXIQLOOT Verzauberkunst – Forever SkillLine categories (v2 rebuild, 2026-11-26).
+  Spyglass db/generated/recipes (MIT, wago 1.60.1.70938) + Wago SkillLineAbility/
+  TradeSkillCategory 1.60.1.71037 for spells Spyglass does not export.
+  tools/rebuild_professions_spyglass_effects_v2_2026_11_26.py
+  One profession per spellId (Spyglass/SkillLineAbility SkillLine).
+  Multi-stat tags: ProfessionEffectTags_v1.lua
 ]]
 
 local R = TOXIQLOOT.Registry
@@ -10,7 +12,7 @@ R:Add({
   category = "crafting",
   name = "Verzauberkunst",
   status = "confirmed",
-  source = "Spyglass Forever SkillLine categories (SpellEffect)",
+  source = "Spyglass Forever SkillLine categories + Wago SkillLineAbility/TradeSkillCategory",
   groups = {
     {
       id = "camping",
@@ -409,15 +411,38 @@ R:Add({
       },
     },
     {
-      id = "category_2595",
-      name = "Weitere Rezepte (ohne Kategoriebezeichnung)",
+      id = "season_of_discovery",
+      name = "Saison der Entdeckungen",
       status = "confirmed",
       spyglassCategoryId = 2595,
-      effectLabelEn = "Category 2595",
+      effectLabelEn = "SEASON OF DISCOVERY",
+      categorySource = "wago:TradeSkillCategory",
       items = {
+        { spellId = 430409, status = "confirmed", itemId = 211848, minSkill = 1, effectCategoryId = 2595 },
         { spellId = 439134, status = "confirmed", itemId = 217287, minSkill = 1, effectCategoryId = 2595 },
         { spellId = 439156, status = "confirmed", itemId = 217308, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 446243, status = "confirmed", itemId = 221028, minSkill = 1, effectCategoryId = 2595 },
         { spellId = 463866, status = "confirmed", itemId = 228978, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213593, status = "confirmed", itemId = 233990, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213595, status = "confirmed", itemId = 233991, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213598, status = "confirmed", itemId = 233992, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213600, status = "confirmed", itemId = 233993, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213603, status = "confirmed", itemId = 233994, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213607, status = "confirmed", itemId = 233995, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213610, status = "confirmed", itemId = 233996, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213616, status = "confirmed", minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213628, status = "confirmed", itemId = 234000, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213633, status = "confirmed", itemId = 234001, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1213635, status = "confirmed", itemId = 234002, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216005, status = "confirmed", itemId = 234477, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216007, status = "confirmed", itemId = 234475, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216010, status = "confirmed", itemId = 234476, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216014, status = "confirmed", itemId = 234480, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216016, status = "confirmed", itemId = 234478, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216018, status = "confirmed", itemId = 234479, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216020, status = "confirmed", itemId = 234474, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216022, status = "confirmed", itemId = 234469, minSkill = 1, effectCategoryId = 2595 },
+        { spellId = 1216024, status = "confirmed", itemId = 234468, minSkill = 1, effectCategoryId = 2595 },
         { spellId = 1217189, status = "confirmed", minSkill = 1, effectCategoryId = 2595 },
         { spellId = 1217203, status = "confirmed", minSkill = 1, effectCategoryId = 2595 },
         { spellId = 448624, status = "confirmed", itemId = 220792, minSkill = 120, effectCategoryId = 2595 },
@@ -430,36 +455,6 @@ R:Add({
         { spellId = 1232172, status = "confirmed", minSkill = 280, effectCategoryId = 2595 },
         { spellId = 463871, status = "confirmed", minSkill = 300, effectCategoryId = 2595 },
         { spellId = 471400, status = "confirmed", itemId = 232611, minSkill = 300, effectCategoryId = 2595 },
-      },
-    },
-    {
-      id = "unbekannt_wirkung",
-      name = "Wirkung unbekannt",
-      status = "confirmed",
-      effectLabelEn = "Unknown",
-      items = {
-        { spellId = 430409, status = "confirmed" },
-        { spellId = 446243, status = "confirmed" },
-        { spellId = 1213593, status = "confirmed" },
-        { spellId = 1213595, status = "confirmed" },
-        { spellId = 1213598, status = "confirmed" },
-        { spellId = 1213600, status = "confirmed" },
-        { spellId = 1213603, status = "confirmed" },
-        { spellId = 1213607, status = "confirmed" },
-        { spellId = 1213610, status = "confirmed" },
-        { spellId = 1213616, status = "confirmed" },
-        { spellId = 1213628, status = "confirmed" },
-        { spellId = 1213633, status = "confirmed" },
-        { spellId = 1213635, status = "confirmed" },
-        { spellId = 1216005, status = "confirmed" },
-        { spellId = 1216007, status = "confirmed" },
-        { spellId = 1216010, status = "confirmed" },
-        { spellId = 1216014, status = "confirmed" },
-        { spellId = 1216016, status = "confirmed" },
-        { spellId = 1216018, status = "confirmed" },
-        { spellId = 1216020, status = "confirmed" },
-        { spellId = 1216022, status = "confirmed" },
-        { spellId = 1216024, status = "confirmed" },
       },
     },
   },

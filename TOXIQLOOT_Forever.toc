@@ -4,7 +4,7 @@
 ## Notes: An addon of guild TOXIQ for WoW Forever by Divine517: dungeons, raids, PvP, factions, professions, collections.
 ## Notes-deDE: Ein Addon der Gilde TOXIQ fuer WoW Forever von Divine517: Instanzen, Raids, PvP, Fraktionen, Berufe, Sammlungen.
 ## Author: Divine517
-## Version: 1.1.0
+## Version: 1.1.2
 ## X-Website: https://github.com/Divine517/TOXIQLOOT
 ## SavedVariables: TOXIQLOOTDB
 ## IconTexture: Interface\AddOns\TOXIQLOOT\Media\TOXIQLOOT_Icon
@@ -16,13 +16,17 @@ Core\Init.lua
 DB\Registry.lua
 Services\Items.lua
 Services\Items_ClientSafe.lua
+Services\Items_ChatLink.lua
 Services\Search.lua
 Services\Filter.lua
 Services\Nav.lua
 Services\Profession.lua
 Services\Profession_IconPreferItem.lua
 Services\ProfessionNames_deDE.lua
+Services\ProfessionGroupLabels_deDE.lua
+Services\CraftableSets.lua
 Services\ProfessionSort.lua
+Services\ProfessionSpecs.lua
 Services\Items_RequestGuard.lua
 Services\DropRates.lua
 Services\LootSources.lua
@@ -31,6 +35,7 @@ Services\BossNpcBindings.lua
 Services\DropRates_BossScope.lua
 Services\BossNpcBindings_Safe.lua
 Services\DropRates_BossScope_Safe.lua
+Services\ItemAcquisition.lua
 Services\Nav_EntryId.lua
 Services\RecipeSource.lua
 Services\RecipeSource_LootSources.lua
@@ -128,6 +133,8 @@ Data\Crafting\ProfessionRecipeSources_v1.lua
 Data\Crafting\RecipeSourceDetails_v1.lua
 Data\Crafting\NpcNames_RecipeSources.lua
 Data\Crafting\ProfessionEffectTags_v1.lua
+Data\Crafting\CraftableSets_v1.lua
+Data\Crafting\ProfessionSpecs_v1.lua
 
 Data\Factions\ArgentDawn.lua
 Data\Factions\BloodsailBuccaneers.lua
@@ -185,10 +192,14 @@ Data\Collections\TarnishedUndermineReal.lua
 Data\Collections\TierSets.lua
 Data\Collections\Valentineday.lua
 Data\Collections\WinterVeil.lua
-Data\Collections\WorldEpics.lua
+# Data\Collections\WorldEpics.lua  -- 1.1.2: Inhalt unter Welt/BoE-Weltbeute; Datei bleibt als AtlasLoot-Referenz
 Data\Collections\ZGSets.lua
 
 Data\World\WorldBosses.lua
+# Data\World\BoEWeltbeute.lua  -- superseded; inactive
+# Data\World\BoEWeltbeute_40plus_v1.lua  -- superseded; inactive
+# Data\World\BoEWeltbeute_40plus_v2.lua  -- superseded; inactive (contained BoP 811/812/940)
+Data\World\BoEWeltbeute_40plus_v3.lua
 
 Data\FactionTags_v1.lua
 Data\NpcFaction_v1.lua

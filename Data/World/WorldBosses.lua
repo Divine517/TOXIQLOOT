@@ -8,6 +8,7 @@ R:Add({
   id = "WorldBosses",
   category = "world",
   name = "Weltbosse",
+  level = { 1 },
   status = "confirmed",
   source = "AtlasLoot Classic Forever (GPLv2)",
   groups = {

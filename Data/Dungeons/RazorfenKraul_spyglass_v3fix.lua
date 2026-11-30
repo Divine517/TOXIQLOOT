@@ -129,7 +129,6 @@ R:Add({
       name = "Razorfen Spearhide",
       status = "confirmed",
       items = {
-        { itemId = 30, status = "confirmed" },
         { itemId = 6679, status = "confirmed" },
       },
     },

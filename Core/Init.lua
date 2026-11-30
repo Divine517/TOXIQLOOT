@@ -1,7 +1,7 @@
 --[[ TOXIQLOOT Core – independent of AtlasLoot runtime ]]
 local ADDON, ns = ...
 ns.ADDON = ADDON
-ns.VERSION = "1.1.0"
+ns.VERSION = "1.1.2"
 TOXIQLOOT = ns
 
 local boot = CreateFrame("Frame")

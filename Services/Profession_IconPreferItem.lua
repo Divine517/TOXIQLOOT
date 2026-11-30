@@ -7,15 +7,20 @@ local _, ns = ...
 
 local FALLBACK = "Interface\\Icons\\Trade_Engineering"
 
-function ns:ProfessionSpellIcon(spellId)
+function ns:ProfessionSpellIcon(spellId, preferItemId)
   spellId = tonumber(spellId)
   if not spellId then return FALLBACK end
 
   local row = self:GetProfessionSpell(spellId)
   -- 1) Created item (what the player crafts) — preferred for guns, pots, gear, …
-  if row and row.itemId then
-    self:RequestItem(row.itemId)
-    local tex = self:ItemIcon(row.itemId)
+  -- preferItemId: optional override from entry data when ProfessionDB has no row / itemId 0
+  local created = tonumber(preferItemId)
+  if (not created or created <= 0) and row and row.itemId then
+    created = tonumber(row.itemId)
+  end
+  if created and created > 0 then
+    self:RequestItem(created)
+    local tex = self:ItemIcon(created)
     if tex and tex ~= 0 and tex ~= "" and tex ~= "Interface\\Icons\\INV_Misc_QuestionMark" then
       return tex
     end

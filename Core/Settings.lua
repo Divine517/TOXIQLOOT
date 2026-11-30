@@ -7,6 +7,10 @@ local DEFAULTS = {
   filters = nil,
   favourites = {},
   factionView = "auto", -- auto | Alliance | Horde | both (Services/Faction.lua)
+  -- Berufe / Herstellbare Sets: recipe list sort ("skill" default, "alpha" = A–Z within group)
+  professionSort = "skill",
+  -- Profession detail panel (TOXIQLOOTMatsFrame); nil = dock beside main window
+  matsFrame = nil, -- { point=, x=, y= } when user has dragged
 }
 
 function ns:InitSettings()
@@ -39,6 +43,19 @@ function ns:InitSettings()
     ns.db.opacity = 0.97
   end
   if not ns.db.favourites then ns.db.favourites = {} end
+  local ps = ns.db.professionSort
+  if ps ~= "skill" and ps ~= "alpha" then
+    ns.db.professionSort = "skill"
+  end
+  -- Profession detail panel position (TOXIQLOOTMatsFrame)
+  local mf = ns.db.matsFrame
+  if mf ~= nil then
+    local okPoint = type(mf) == "table" and type(mf.point) == "string" and mf.point ~= ""
+      and type(mf.x) == "number" and type(mf.y) == "number"
+    if not okPoint then
+      ns.db.matsFrame = nil
+    end
+  end
 end
 
 function ns:IsFavourite(itemId)

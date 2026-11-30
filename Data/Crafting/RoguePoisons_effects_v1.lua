@@ -1,7 +1,9 @@
---[[ TOXIQLOOT Gifte – Forever SpellEffect categories via Spyglass (MIT).
-  Source: Spyglass db/generated/recipes (wago SkillLineAbility/SpellEffect, 1.60.1.70938).
-  tools/rebuild_professions_spyglass_effects_v1_2026_11_22.py
-  Primary category only (client category). Multi-stat tags: ProfessionEffectTags_v1.lua
+--[[ TOXIQLOOT Gifte – Forever SkillLine categories (v2 rebuild, 2026-11-26).
+  Spyglass db/generated/recipes (MIT, wago 1.60.1.70938) + Wago SkillLineAbility/
+  TradeSkillCategory 1.60.1.71037 for spells Spyglass does not export.
+  tools/rebuild_professions_spyglass_effects_v2_2026_11_26.py
+  One profession per spellId (Spyglass/SkillLineAbility SkillLine).
+  Multi-stat tags: ProfessionEffectTags_v1.lua
 ]]
 
 local R = TOXIQLOOT.Registry
@@ -10,11 +12,11 @@ R:Add({
   category = "crafting",
   name = "Gifte",
   status = "confirmed",
-  source = "Spyglass Forever SkillLine categories (SpellEffect)",
+  source = "Spyglass Forever SkillLine categories + Wago SkillLineAbility/TradeSkillCategory",
   groups = {
     {
       id = "poisons",
-      name = "Poisons",
+      name = "Gifte",
       status = "confirmed",
       spyglassCategoryId = 2734,
       effectLabelEn = "Poisons",

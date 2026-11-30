@@ -1,0 +1,17 @@
+{
+  "rates": 2331,
+  "rows": 2331,
+  "items": 1009,
+  "kindKnown": 2120,
+  "skipped": 0,
+  "dataAsOf": "2026-11-22T03:40:15.812Z",
+  "importedAt": "2026-11-22T15:47:20Z",
+  "bytes": 499754,
+  "attribution": {
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Data from Everloot (https://everloot.app), CC BY-SA 4.0.",
+    "source": "https://everloot.app/database/drops",
+    "terms": "https://everloot.app/terms#licences"
+  }
+}

@@ -199,7 +199,6 @@ R:Add({
       npcNote = "name-match only; not independently verified",
       npcTrust = "candidate",
       items = {
-        { itemId = 10813, status = "confirmed" },
         { itemId = 13353, status = "confirmed" },
         { itemId = 14512, status = "confirmed" },
         { itemId = 16725, status = "confirmed" },
@@ -282,7 +281,6 @@ R:Add({
       name = "Black Guard Swordsmith",
       status = "confirmed",
       items = {
-        { itemId = 62, status = "confirmed" },
         { itemId = 18783, status = "confirmed" },
         { itemId = 12725, status = "confirmed" },
         { itemId = 12620, status = "confirmed" },

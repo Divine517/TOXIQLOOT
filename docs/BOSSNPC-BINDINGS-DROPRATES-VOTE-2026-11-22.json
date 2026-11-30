@@ -1,0 +1,252 @@
+{
+  "bindings": 298,
+  "foreverScoped_ge5": 9,
+  "groupsWithForeverItemChances": 25,
+  "sample": [
+    {
+      "entryId": "BlackfathomDeeps",
+      "groupId": "ghamoo_ra",
+      "groupName": "Ghamoo-ra",
+      "npcId": 4887,
+      "voteCount": 2,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": [
+        {
+          "itemId": 273839,
+          "chance": 100.0,
+          "sampleSize": 1,
+          "tier": "reported",
+          "provenance": "forever_observed"
+        }
+      ]
+    },
+    {
+      "entryId": "BlackfathomDeeps",
+      "groupId": "lady_sarevess",
+      "groupName": "Lady Sarevess",
+      "npcId": 4831,
+      "voteCount": 3,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackfathomDeeps",
+      "groupId": "gelihast",
+      "groupName": "Gelihast",
+      "npcId": 6243,
+      "voteCount": 3,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackfathomDeeps",
+      "groupId": "baron_aquanis",
+      "groupName": "Baron Aquanis",
+      "npcId": 12876,
+      "voteCount": 1,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": [
+        {
+          "itemId": 16782,
+          "chance": 100.0,
+          "sampleSize": 1,
+          "tier": "reported",
+          "provenance": "forever_observed"
+        }
+      ]
+    },
+    {
+      "entryId": "BlackfathomDeeps",
+      "groupId": "twilight_lord_kelris",
+      "groupName": "Twilight Lord Kelris",
+      "npcId": 4832,
+      "voteCount": 2,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackfathomDeeps",
+      "groupId": "old_serra_kis",
+      "groupName": "Old Serra'kis",
+      "npcId": 4830,
+      "voteCount": 3,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackfathomDeeps",
+      "groupId": "aku_mai",
+      "groupName": "Aku'mai",
+      "npcId": 4829,
+      "voteCount": 3,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": [
+        {
+          "itemId": 6911,
+          "chance": 100.0,
+          "sampleSize": 1,
+          "tier": "reported",
+          "provenance": "forever_observed"
+        }
+      ]
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "lord_roccor",
+      "groupName": "Lord Roccor",
+      "npcId": 9025,
+      "voteCount": 6,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "high_interrogator_gerstahn",
+      "groupName": "High Interrogator Gerstahn ",
+      "npcId": 9018,
+      "voteCount": 5,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "houndmaster_grebmar",
+      "groupName": "Houndmaster Grebmar",
+      "npcId": 9319,
+      "voteCount": 4,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "gorosh_the_dervish",
+      "groupName": "Gorosh the Dervish",
+      "npcId": 9027,
+      "voteCount": 4,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "grizzle",
+      "groupName": "Grizzle",
+      "npcId": 9028,
+      "voteCount": 5,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "eviscerator",
+      "groupName": "Eviscerator",
+      "npcId": 9029,
+      "voteCount": 4,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "ok_thor_the_breaker",
+      "groupName": "Ok'thor the Breaker",
+      "npcId": 9030,
+      "voteCount": 4,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "anub_shiah",
+      "groupName": "Anub'shiah",
+      "npcId": 9031,
+      "voteCount": 4,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "hedrum_the_creeper",
+      "groupName": "Hedrum the Creeper",
+      "npcId": 9032,
+      "voteCount": 4,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "pyromancer_loregrain",
+      "groupName": "Pyromancer Loregrain",
+      "npcId": 9024,
+      "voteCount": 5,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "dark_coffer",
+      "groupName": "Dark Coffer",
+      "npcId": 9438,
+      "voteCount": 1,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "warder_stilgiss",
+      "groupName": "Warder Stilgiss",
+      "npcId": 9041,
+      "voteCount": 4,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    },
+    {
+      "entryId": "BlackrockDepths",
+      "groupId": "verek",
+      "groupName": "Verek",
+      "npcId": 9042,
+      "voteCount": 2,
+      "provenance": "classic_reference",
+      "source": "droprates_vote",
+      "evidence": "majority DropRates npc among group items",
+      "itemChances": []
+    }
+  ],
+  "bytes": 107219
+}

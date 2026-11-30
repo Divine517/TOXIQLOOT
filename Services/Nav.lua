@@ -1,7 +1,7 @@
 local _, ns = ...
 
 ns.CATEGORY_ORDER = {
-  "dungeons", "raids", "crafting", "factions", "pvp", "collections", "world", "favourites", "search",
+  "dungeons", "raids", "crafting", "craftablesets", "factions", "pvp", "collections", "world", "favourites", "search",
 }
 
 -- UTF-8 German UI labels (WoW Forever deDE client)
@@ -9,6 +9,7 @@ ns.CATEGORY_LABEL = {
   dungeons = "Instanzen",
   raids = "Schlachtzüge",
   crafting = "Berufe",
+  craftablesets = "Herstellbare Sets",
   factions = "Fraktionen",
   pvp = "PvP",
   collections = "Sammlungen",
@@ -42,20 +43,34 @@ function ns:GetCategoryEntries(category)
   return list
 end
 
+local function groupLabel(entry, name)
+  if entry and entry.category == "crafting" and ns.ProfessionGroupLabel then
+    return ns:ProfessionGroupLabel(name)
+  end
+  return name
+end
+ns.CraftingGroupDisplayName = groupLabel
+
 function ns:CollectEntryItems(entry, groupId)
   local rows = {}
   if not entry then return rows end
   for _, g in ipairs(entry.groups or {}) do
     if not groupId or g.id == groupId then
+      local gname = groupLabel(entry, g.name)
       for _, it in ipairs(g.items or {}) do
         local spellId = tonumber(it.spellId)
         local id = tonumber(it.itemId or it.id)
         if spellId then
+          -- Keep crafted item id from entry data when present (not the same as recipe/scroll item).
+          -- itemId 0 = Forever enchant with no create-item — store as nil.
+          local created = id
+          if created and created <= 0 then created = nil end
           table.insert(rows, {
             spellId = spellId,
+            createdItemId = created,
             status = it.status or g.status or entry.status or "confirmed",
             groupId = g.id,
-            groupName = g.name,
+            groupName = gname,
             entryName = entry.name,
             kind = "profession",
           })
@@ -64,7 +79,7 @@ function ns:CollectEntryItems(entry, groupId)
             itemId = id,
             status = it.status or g.status or entry.status or "confirmed",
             groupId = g.id,
-            groupName = g.name,
+            groupName = gname,
             entryName = entry.name,
             sources = ns:GetItemSources(id),
             kind = "item",
@@ -86,7 +101,7 @@ function ns:GetEntryGroups(entry)
     end
     table.insert(out, {
       id = g.id,
-      name = g.name,
+      name = groupLabel(entry, g.name),
       status = g.status or entry.status,
       itemCount = n,
     })
