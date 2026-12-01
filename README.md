@@ -6,8 +6,8 @@ TOXIQLOOT ist ein eigenständiges Nachschlagewerk im Spiel. Es zeigt, welche Geg
 
 > Entwickelt und herausgegeben von **Divine517**. Ein Addon der Gilde TOXIQ.
 
-- Öffentliche Release-Version (GitHub/WowUp): **1.1.0** (unverändert, bis explizit veröffentlicht)
-- Lokaler Entwicklungsstand (TOC/`ns.VERSION`): **1.1.2**
+- Öffentliche Release-Version (GitHub/WowUp): **1.1.1**
+- Lokaler Entwicklungsstand (TOC/`ns.VERSION`): nach Release lokal wieder **1.1.2** (eine Version höher)
 - Spielversion: **WoW Forever 1.60.1** (Interface `16001`)
 - Sprache der Oberfläche: Deutsch
 - Lizenz: GPL-2.0-only (siehe [Lizenz](#lizenz))
@@ -55,7 +55,7 @@ WowUp lädt die ZIP-Datei aus dem neuesten GitHub-Release (`TOXIQLOOT-v<Version>
 
 ## Manuelle Installation
 
-1. Die ZIP-Datei `TOXIQLOOT-v1.1.0-forever.zip` aus dem GitHub-Release herunterladen.
+1. Die ZIP-Datei `TOXIQLOOT-v1.1.1-forever.zip` aus dem GitHub-Release herunterladen.
 2. Den Inhalt so entpacken, dass dieser Ordner entsteht:
 
    ```

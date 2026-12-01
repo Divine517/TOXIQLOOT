@@ -402,6 +402,12 @@ local function ensureItemRow(i)
       end
       return
     end
+    -- Phase 5: Ctrl on crafted loot item → Rezept-Mats; spell rows still open mats
+    if self.itemId and not self.spellId and IsControlKeyDown and IsControlKeyDown() then
+      if UI:ShowProfessionMatsForCreatedItem(self.itemId) then
+        return
+      end
+    end
     if self.spellId then
       UI:ShowProfessionMats(self.spellId, false, self.createdItemId)
       return
@@ -1484,7 +1490,24 @@ end
 local function appendItemAcq(view, itemId, opts)
   if not ns.GetItemAcquisitionView then return end
   local acq = ns:GetItemAcquisitionView(itemId, opts or { maxNpc = 8 })
-  appendAcqLines(view, acq and acq.lines)
+  local lines = acq and acq.lines
+  -- Phase 4: if Hauptzeile already shows the same Drop% alone, skip a sole identical %-only echo
+  if lines and #lines > 0 and ns.GetItemRowAsideDisplay then
+    local aside = ns:GetItemRowAsideDisplay(itemId, {
+      allowClassic = true,
+      entryId = state.entryId,
+      groupId = state.groupId,
+    })
+    if aside and aside ~= "" and aside ~= "Unbekannt" then
+      local first = lines[1]
+      if first and first.subKind == "drop" and first.text == aside then
+        local rest = {}
+        for i = 2, #lines do rest[#rest + 1] = lines[i] end
+        lines = rest
+      end
+    end
+  end
+  appendAcqLines(view, lines)
   return acq
 end
 
@@ -1808,14 +1831,29 @@ function UI:PaintItems()
         if not nm or nm == "" then nm = "Item " .. tostring(data.itemId) end
         local hex = ns.QUALITY_HEX[q] or "|cffffffff"
         row.name:SetText(hex .. nm .. "|r")
-        local drop = ns.GetDropChanceDisplay and ns:GetDropChanceDisplay(data.itemId, {
-          showUnknown = true,
+        -- Phase 4: Drop% or Kurzquelle (Everloot/Kauf/Katalog); boss stays Unbekannt without verified bind
+        local asideOpts = {
           allowClassic = true,
           entryId = data.entryId or state.entryId,
           groupId = data.groupId or state.groupId,
           groupName = data.groupName,
-        }) or ns:GetDropRateText(data.itemId)
-        if not drop or drop == "" then drop = "Unbekannt" end
+        }
+        local drop, asideKind
+        if ns.GetItemRowAsideDisplay then
+          drop, asideKind = ns:GetItemRowAsideDisplay(data.itemId, asideOpts)
+        else
+          drop = ns.GetDropChanceDisplay and ns:GetDropChanceDisplay(data.itemId, {
+            showUnknown = true,
+            allowClassic = true,
+            entryId = asideOpts.entryId,
+            groupId = asideOpts.groupId,
+            groupName = asideOpts.groupName,
+          }) or ns:GetDropRateText(data.itemId)
+          asideKind = "drop"
+        end
+        if not drop or drop == "" then drop = "Unbekannt" asideKind = "unknown" end
+        row._asideKind = asideKind
+        row._asideText = drop
         local src = (data.groupName or "")
         if isRecipeCategory(state.category) then src = groupDisplayName(src) or "" end
         local meta = ns:ItemMeta(data.itemId)
@@ -1829,14 +1867,18 @@ function UI:PaintItems()
           row.dropPct = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
           row.dropPct:SetJustifyH("RIGHT")
           row.dropPct:SetPoint("RIGHT", row.star, "LEFT", -6, 0)
-          row.dropPct:SetWidth(72)
-        end
-        local isUnknown = (drop == "Unbekannt")
-        if isUnknown then
-          row.dropPct:SetText("|cff666666" .. drop .. "|r")
+          row.dropPct:SetWidth(96)
+          if row.dropPct.SetWordWrap then row.dropPct:SetWordWrap(false) end
         else
-          row.dropPct:SetText("|cffcccccc" .. drop .. "|r")
+          row.dropPct:SetWidth(96)
         end
+        local hex = "|cffcccccc"
+        if asideKind == "unknown" then
+          hex = "|cff666666"
+        elseif asideKind == "source" or asideKind == "vendor" or asideKind == "registry" then
+          hex = "|cff9aa3a0"
+        end
+        row.dropPct:SetText(hex .. drop .. "|r")
         row.dropPct:Show()
         row.name:SetPoint("RIGHT", row.dropPct, "LEFT", -8, 0)
         local fav = ns:IsFavourite(data.itemId)
@@ -1878,6 +1920,36 @@ function UI:ShowSearch(q)
   state.rightMode = "items"
   self:SetRightMode("items")
   self:RefreshItems()
+end
+
+-- Phase 5: jump from Mats/Info item into addon search (name preferred, else id).
+function UI:ShowSearchForItem(itemId)
+  itemId = tonumber(itemId)
+  if not itemId or itemId <= 0 then return end
+  if ns.RequestItem then ns:RequestItem(itemId) end
+  local nm = ns:ItemName(itemId)
+  local q
+  if type(nm) == "string" and nm ~= "" and nm ~= ("Item " .. tostring(itemId)) then
+    q = nm
+  else
+    q = tostring(itemId)
+  end
+  if matsFrame and matsFrame:IsShown() then matsFrame:Hide() end
+  if frame and not frame:IsShown() then frame:Show() end
+  if frame and frame.search then
+    frame.search:SetText(q)
+  end
+  self:ShowSearch(q)
+end
+
+-- Phase 5: crafted item → profession mats panel when a spell is known.
+function UI:ShowProfessionMatsForCreatedItem(itemId)
+  itemId = tonumber(itemId)
+  if not itemId or itemId <= 0 then return false end
+  local spellId = ns.GetSpellIdForCreatedItem and ns:GetSpellIdForCreatedItem(itemId)
+  if not spellId then return false end
+  self:ShowProfessionMats(spellId, false, itemId)
+  return true
 end
 
 function UI:DebugDump()
@@ -1945,15 +2017,20 @@ local function bindMatsIconChat(ic)
   ic:EnableMouse(true)
   ic:SetScript("OnLeave", function() GameTooltip:Hide() end)
   ic:SetScript("OnClick", function(self)
-    if not IsModifiedClick("CHATLINK") then return end
-    -- Product / mat / recipe-scroll rows: always the item on this line.
-    -- (Created product must not inherit the craft spellId — that linked a spell.)
-    if self.itemId then
-      ns:InsertItemChatLink(self.itemId)
+    -- Shift/CHATLINK: item → AH Browse when AH open, else chat (Items_AuctionBrowse_v1).
+    if IsModifiedClick("CHATLINK") then
+      if self.itemId then
+        ns:InsertItemChatLink(self.itemId)
+        return
+      end
+      if self.spellId then
+        ns:InsertRecipeChatLink(self.spellId, self.createdItemId)
+      end
       return
     end
-    if self.spellId then
-      ns:InsertRecipeChatLink(self.spellId, self.createdItemId)
+    -- Phase 5: plain click on item line → Suche im Addon
+    if self.itemId then
+      UI:ShowSearchForItem(self.itemId)
     end
   end)
 end
@@ -2183,12 +2260,13 @@ function UI:ShowProfessionMats(spellId, quiet, fallbackCreatedItemId)
   if fallbackCreated and fallbackCreated <= 0 then fallbackCreated = nil end
 
   f.title:SetText(ns:ProfessionSpellName(spellId))
+  local hint = L("PROF_CLICK_HINT", "Klick: Suche · Shift: Link/AH")
   if info and info.skill then
-    f.sub:SetText(info.skill)
+    f.sub:SetText(info.skill .. "  |cff666666" .. hint .. "|r")
   elseif not info then
-    f.sub:SetText(L("PROF_NO_DB", "Keine Materialdaten in ProfessionDB"))
+    f.sub:SetText(L("PROF_NO_DB", "Keine Materialdaten in ProfessionDB") .. "  |cff666666" .. hint .. "|r")
   else
-    f.sub:SetText(L("PROF_DETAIL", "Rezept-Details"))
+    f.sub:SetText(L("PROF_DETAIL", "Rezept-Details") .. "  |cff666666" .. hint .. "|r")
   end
 
   for i = 1, #(f.lines or {}) do

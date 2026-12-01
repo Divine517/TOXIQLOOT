@@ -152,8 +152,9 @@ Faction-Wrapper nicht umgehen. Keine neuen Filterdimensionen „wie BiS Scores�
 
 ### Verification
 
-- [ ] Instanz-Boss: Drop% oder Quelle ohne Expand erkennbar wo Daten da  
-- [ ] Expand liefert Zusatz, nicht dieselbe Zeile nochmal  
+- [x] Instanz-Boss: Drop% oder Quelle ohne Expand erkennbar wo Daten da (Aside + BossScope_Safe)  
+- [x] Expand liefert Zusatz, nicht dieselbe Zeile nochmal (Aside-Dedup)  
+- [x] Code: `ItemRowAside_v1` + Nav3; Smoke `smoke_item_row_aside_v1_2026_11_30.py`
 
 ### Anti-pattern guards
 
@@ -161,28 +162,36 @@ Keine Wowhead-Live-Requests. Encounter≠NPC nicht vermischen.
 
 ---
 
-## Phase 5: Rezept ↔ Item Navigation
+## Phase 5: Rezept ↔ Item Navigation + AH aus Info-Fenstern
 
-**How this serves the primary goal:** Vom Craft zum Gegenstand (und zurück) ohne Addon zu wechseln – Browser-Job.
+**How this serves the primary goal:** Vom Craft zum Gegenstand (und zurück) ohne Addon zu wechseln – Browser-Job; und aus dem kleinen Mats-/Info-Fenster denselben Gegenstand in die **AH-Browse-Suche** legen können (Alltag: Preis checken).
 
 ### What to implement
 
 1. Mats-Fenster / Rezeptzeile: Klickpfad „zum Item in Suche/Favorit-Kontext“ oder Highlight createdItem in passender Kategorie wo indexierbar.
 2. Item mit Craft-Quelle: kurzer Sprung zum Spell/Rezept-Detail (bestehende `ProfessionMats` / RecipeSource).
 3. Klein halten: erst Created-Item → Suche öffnen mit Name/ID; Deep-Nav optional.
+4. **AH-Browse aus kleinem Info-/Mats-Fenster:** Wenn Auktionshaus offen (Browse), Shift/Chatlink-Pfad bzw. klarer Insert so, dass der **Item-Name in `BrowseName`** landet – nicht nur Chat. Bestehende Logik in `Items_ChatLink.lua` (`auctionBrowseEditVisible` / Insert-Routing) prüfen und für Mats-/Info-Zeilen (Produkt + Mats) durchziehen; Lücken schließen wo „geht nicht“ (Fokus, Panel-Open vor CHATLINK, Spell statt Item).
+5. Kein Auctionator-/TSM-Pflicht-Plugin; optional später Hook wenn API sichtbar – **Kern = Blizzard AH Browse**.
 
 ### Docs / copy from
 
 - `ProfessionMats`, `GetRecipeItemIdForSpell`, `UI:ShowSearch`
+- `Services/Items_ChatLink.lua` (AH-Browse-Routing, InsertItemChatLink)
 
 ### Verification
 
-- [ ] Craft mit Item → ein Klick führt zu brauchbarem Item-Kontext  
-- [ ] Verzauberung ohne Item → kein toter Button  
+- [x] Craft mit Item → Klick im Mats-Fenster → Addon-Suche (`ShowSearchForItem`)  
+- [x] Verzauberung ohne Item → kein Created-Klick-Pfad / Hinweiszeile bleibt  
+- [x] AH offen → Shift Insert schreibt BrowseName (`Items_AuctionBrowse_v1` + ChatLink-Härtung)  
+- [x] Mat-Zeile gleicher Insert-Pfad  
+- [x] AH zu → Fallback Chatlink unverändert  
+- [x] Ctrl auf Item-Zeile → Mats wenn `GetSpellIdForCreatedItem` greift  
+- [ ] Ingame-Smoke: AH Browse + Mats-Klick (manuell)
 
 ### Anti-pattern guards
 
-Kein zweites paralleles Nav-Modell. Keine BiS-Ranking-Sprünge.
+Kein zweites paralleles Nav-Modell. Keine BiS-Ranking-Sprünge. Kein Scraping; keine erfundenen Preise.
 
 ---
 
@@ -267,7 +276,7 @@ Kein Account-weiter BiS-Wishlist-Klon. Keine ARR-UI von Forever Leveling BiS kop
 ## Not now (explizit)
 
 - Stat-Weights / BiS-Scores / „vs worn“  
-- AH-Suche / Auctionator-Tie-in  
+- Auctionator-/TSM-Vollintegration (Phase 5 deckt nur Blizzard-AH-Browse aus Info/Mats)  
 - Theme-Switcher Classic/Elwynn / Opacity-UI à la BiS  
 - Massenscrape Wowhead  
 - CodeRabbit / Release 1.1.2 GitHub bis Freigabe  

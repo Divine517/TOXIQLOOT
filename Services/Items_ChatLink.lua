@@ -20,19 +20,27 @@ local function looksLikeSpellLink(link)
   return type(link) == "string" and link:find("|Hspell:", 1, true) ~= nil
 end
 
+local function auctionFrameOpen()
+  return AuctionFrame and AuctionFrame.IsShown and AuctionFrame:IsShown()
+end
+
 local function auctionBrowseEditVisible()
   -- Forever/Classic AH: do not steal focus from the browse search box.
-  local edit = (BrowseName and BrowseName.IsVisible and BrowseName:IsVisible() and BrowseName)
+  if not auctionFrameOpen() then return false end
+  local edit = (BrowseName and BrowseName)
     or (AuctionFrameBrowse and AuctionFrameBrowse.BrowseName)
     or (AuctionFrame and AuctionFrame.BrowseName)
-  if edit and edit.IsVisible and edit:IsVisible() then return true end
-  return false
+  if not edit then return false end
+  -- BrowseName can exist while tab visibility is flaky; AuctionFrame shown is enough.
+  if edit.IsVisible and edit:IsVisible() then return true end
+  return true
 end
 
 local function ensureChatEdit()
   if type(ChatEdit_InsertLink) ~= "function" then return false end
   -- ChatEdit_InsertLink routes into AH browse when that UI is up; opening chat first breaks that.
-  if auctionBrowseEditVisible() then return true end
+  -- Items_AuctionBrowse_v1 also writes BrowseName explicitly; still never OpenChat over AH.
+  if auctionFrameOpen() or auctionBrowseEditVisible() then return true end
   if ChatEdit_GetActiveWindow and not ChatEdit_GetActiveWindow() then
     if ChatFrame_OpenChat then ChatFrame_OpenChat("") end
   end

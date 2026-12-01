@@ -4,7 +4,7 @@
 ## Notes: An addon of guild TOXIQ for WoW Forever by Divine517: dungeons, raids, PvP, factions, professions, collections.
 ## Notes-deDE: Ein Addon der Gilde TOXIQ fuer WoW Forever von Divine517: Instanzen, Raids, PvP, Fraktionen, Berufe, Sammlungen.
 ## Author: Divine517
-## Version: 1.1.2
+## Version: 1.1.1
 ## X-Website: https://github.com/Divine517/TOXIQLOOT
 ## SavedVariables: TOXIQLOOTDB
 ## IconTexture: Interface\AddOns\TOXIQLOOT\Media\TOXIQLOOT_Icon
@@ -17,6 +17,7 @@ DB\Registry.lua
 Services\Items.lua
 Services\Items_ClientSafe.lua
 Services\Items_ChatLink.lua
+Services\Items_AuctionBrowse_v1.lua
 Services\Search.lua
 Services\Filter.lua
 Services\Nav.lua
@@ -26,6 +27,7 @@ Services\ProfessionNames_deDE.lua
 Services\ProfessionGroupLabels_deDE.lua
 Services\CraftableSets.lua
 Services\ProfessionSort.lua
+Services\Profession_CreatedIndex_v1.lua
 Services\ProfessionSpecs.lua
 Services\Items_RequestGuard.lua
 Services\DropRates.lua
@@ -36,6 +38,7 @@ Services\DropRates_BossScope.lua
 Services\BossNpcBindings_Safe.lua
 Services\DropRates_BossScope_Safe.lua
 Services\ItemAcquisition.lua
+Services\ItemRowAside_v1.lua
 Services\Nav_EntryId.lua
 Services\RecipeSource.lua
 Services\RecipeSource_LootSources.lua
@@ -151,18 +154,24 @@ Data\PvP\Armor.lua
 Data\PvP\ClassSets.lua
 Data\PvP\Forever_Darkspear.lua
 Data\PvP\Forever_Darkspear_complete.lua
+Data\PvP\Forever_Darkspear_wh52_2026_12_01.lua
 Data\PvP\Forever_Theramore.lua
 Data\PvP\Forever_Theramore_complete.lua
+Data\PvP\Forever_Theramore_wh52_2026_12_01.lua
 Data\PvP\ForeverArmor.lua
 Data\PvP\ForeverArmor_ALfull.lua
 Data\PvP\ForeverArmor_complete.lua
+Data\PvP\ForeverArmor_complete_algap_2026_11_30.lua
 Data\PvP\ForeverInsignia.lua
 Data\PvP\ForeverInsignia_ALfull.lua
+Data\PvP\ForeverInsignia_complete_2026_11_30.lua
 Data\PvP\ForeverMounts.lua
 Data\PvP\ForeverMounts_ALfull.lua
+Data\PvP\ForeverMounts_complete_2026_11_30.lua
 Data\PvP\ForeverWeapons.lua
 Data\PvP\ForeverWeapons_ALfull.lua
 Data\PvP\ForeverWeapons_complete.lua
+Data\PvP\ForeverWeapons_complete_algap_2026_11_30.lua
 Data\PvP\Insignia.lua
 Data\PvP\PvPMounts.lua
 Data\PvP\WarsongGulch.lua
