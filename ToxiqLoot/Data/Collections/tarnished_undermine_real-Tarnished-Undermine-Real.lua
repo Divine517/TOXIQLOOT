@@ -1,0 +1,90 @@
+-- Spyglass MIT, Karl-HeinzSchneider, Commit ac2d0d8cea8d13452c0104b59cb2b03fc6b6be73.
+-- Uebernommen aus Spyglass/db/generated/collections/tarnished_undermine_real.lua. Namen, Quoten und Quellen stehen so in der Quelle.
+-- Gegenstandsname und Icon im Spiel kommen vom Client, nicht aus dieser Datei.
+local _, ns = ...
+ns.Add({
+  id = "tarnished_undermine_real",
+  category = "collections",
+  name = "Tarnished Undermine Real",
+  icon = "Interface\\Icons\\INV_Misc_Coin_16",
+  proof = "spyglass:ac2d0d8cea8d",
+  groups = {
+    {
+      id = "tarnished_undermine_real-1",
+      name = "Trinkets",
+      order = 0,
+      kind = "list",
+      items = {
+        { itemId = 272437, sourceName = "Adaptive Combat Assistant", costs = { { amount = 125, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272440, sourceName = "Defender's Grip Stabilizer", costs = { { amount = 125, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272439, sourceName = "Serenity Field", costs = { { amount = 125, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272438, sourceName = "Weakness Analyzer", costs = { { amount = 125, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+      },
+    },
+    {
+      id = "tarnished_undermine_real-2",
+      name = "Cloaks",
+      order = 1,
+      kind = "list",
+      items = {
+        { itemId = 272411, sourceName = "Arcanoweave Cloak", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272413, sourceName = "Drape of Recovery", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272414, sourceName = "Howler's Furs", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272415, sourceName = "Stalwart Cloak", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+      },
+    },
+    {
+      id = "tarnished_undermine_real-3",
+      name = "Rings",
+      order = 2,
+      kind = "list",
+      items = {
+        { itemId = 272407, sourceName = "Blessed Band of Light", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272406, sourceName = "Channeler's Ring", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272408, sourceName = "Cutthroat's Signet", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272409, sourceName = "Ring of Awareness", costs = { { amount = 75, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+      },
+    },
+    {
+      id = "tarnished_undermine_real-4",
+      name = "Belts",
+      order = 3,
+      kind = "list",
+      items = {
+        { itemId = 272393, sourceName = "Magician's Cord", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272394, sourceName = "Penitent's Cinch", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272395, sourceName = "Assassin's Waistguard", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272398, sourceName = "Caretaker's Cord", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272401, sourceName = "Elunite Cord", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272396, sourceName = "Shifter's Belt", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272402, sourceName = "Prophet's Waistcord", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272397, sourceName = "Ranger's Belt", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272399, sourceName = "Stormseeker's Girdle", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272410, sourceName = "Windseeker's Belt", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272405, sourceName = "Redeemer's Waistcord", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272403, sourceName = "Valiant's Waistguard", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272404, sourceName = "Vindicator's Belt", costs = { { amount = 100, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+      },
+    },
+    {
+      id = "tarnished_undermine_real-5",
+      name = "Idols, Librams and Totems",
+      order = 4,
+      kind = "list",
+      items = {
+        { itemId = 272428, sourceName = "Enraged Idol", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272427, sourceName = "Howling Idol", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272429, sourceName = "Idol of Synthesis", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272430, sourceName = "Swarming Idol", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272436, sourceName = "Libram of Economy", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 228175, sourceName = "Libram of Holy Alacrity", costs = { { amount = 15, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272435, sourceName = "Libram of Law", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272434, sourceName = "Sentinel's Libram", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272433, sourceName = "Burning Totem", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272431, sourceName = "Tidal Totem", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 228176, sourceName = "Totem of Thunder", costs = { { amount = 15, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+        { itemId = 272432, sourceName = "Totem of the Maelstrom", costs = { { amount = 50, item = 226404 } }, proof = "spyglass:ac2d0d8cea8d" },
+      },
+    },
+  },
+})

@@ -1,0 +1,53 @@
+-- Spyglass MIT, Karl-HeinzSchneider, Commit ac2d0d8cea8d13452c0104b59cb2b03fc6b6be73.
+-- Uebernommen aus Spyglass/db/generated/instances.lua + loot. Namen, Quoten und Quellen stehen so in der Quelle.
+-- Gegenstandsname und Icon im Spiel kommen vom Client, nicht aus dieser Datei.
+local _, ns = ...
+ns.Add({
+  id = "249",
+  category = "raids",
+  name = "Onyxia's Lair",
+  nameDe = "Onyxias Hort",
+  nameDeProof = "https://www.wowhead.com/forever/de/zone=2159",
+  levelMin = 60,
+  icon = "Interface\\Icons\\Achievement_Dungeon_ClassicRaider",
+  proof = "spyglass:ac2d0d8cea8d:1.60.1.71139",
+  groups = {
+    {
+      id = "1084",
+      name = "Onyxia",
+      npc = 10184,
+      order = 0,
+      kind = "boss",
+      items = {
+        { itemId = 17966, chance = 0.6604, sourceName = "Rucksack aus Onyxias Haut", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 279032, chance = 0.6308, sourceName = "Verderbter Helm der Schildwache", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 279033, chance = 0.6077, sourceName = "Verderbter Helm des Vorboten", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 279031, chance = 0.5846, sourceName = "Verderbter Helm des W\195\164chters", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 18422, chance = 0.4154, sourceName = "Onyxias Kopf", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 18423, chance = 0.3615, sourceName = "Onyxias Kopf", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 18705, chance = 0.2308, sourceName = "Sehne eines ausgewachsenen schwarzen Drachen", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 228165, chance = 0.1538, slot = "Wurfwaffe", type = "Wurfwaffe", sourceName = "[Dragonslayer's Javelin]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 278549, chance = 0.1308, slot = "Handgelenke", type = "Platte", sourceName = "[Bracers of Royal Authority]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 228162, chance = 0.1231, slot = "Waffenhand", type = "Dolch", sourceName = "[Deceit]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 278550, chance = 0.1231, slot = "R\195\188cken", sourceName = "[Regent's Veil]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 278551, chance = 0.1077, slot = "Waffenhand", type = "Streitkolben", sourceName = "[Matron's Call]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 17067, chance = 0.1, slot = "In Schildhand gef\195\188hrt", sourceName = "[Ancient Cornerstone Grimoire]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 18205, chance = 0.1, slot = "Hals", sourceName = "[Eskhandar's Collar]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 228166, chance = 0.1, slot = "Zweih\195\164ndig", type = "Stab", sourceName = "[Key to the Kingdom]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 17064, chance = 0.0846, slot = "Schmuck", sourceName = "[Shard of the Scale]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 17078, chance = 0.0769, slot = "R\195\188cken", sourceName = "[Sapphiron Drape]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 278548, chance = 0.0692, slot = "Taille", type = "Stoff", sourceName = "[Sash of the Broodmother]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 18813, chance = 0.0615, slot = "Finger", sourceName = "[Ring of Binding]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 278552, chance = 0.0615, slot = "H\195\164nde", type = "Leder", sourceName = "[Grips of Influence]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 278553, chance = 0.0538, slot = "Beine", type = "Kette", sourceName = "[Prestor's Stride]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 17068, chance = 0.0462, slot = "Einh\195\164ndig", type = "Axt", sourceName = "[Deathbringer]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 279047, chance = 0.0231, slot = "Handgelenke", type = "Stoff", sourceName = "[Black Court Bindings]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 12720, chance = 0.0154, sourceName = "Pl\195\164ne: Festungsstulpen", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 17075, chance = 0.0154, slot = "Einh\195\164ndig", type = "Schwert", sourceName = "[Vis'kag the Bloodletter]", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 21106, chance = 0.0077, sourceName = "Drachisch f\195\188r Dummies", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 22390, chance = 0.0077, sourceName = "Pl\195\164ne: Willensbrecher", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+        { itemId = 21108, sourceName = "Drachisch f\195\188r Dummies", proof = "https://www.wowhead.com/forever/de/npc=10184" },
+      },
+    },
+  },
+})

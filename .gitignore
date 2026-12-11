@@ -1,38 +1,8 @@
-# Lokale Sicherungen
-_backup_*/
-_install_before_copy_*/
-
-# Secrets / lokale Zugangsdaten
-tools/.everloot_api_key
-*.key
-*.pem
-.env
-.env.*
-secrets*/
-
-# Externe Fremddaten, Caches, Probe-Daten
-tools/_external_data*/
-tools/_cache_*/
-tools/cache/
-tools/TOXIQLOOT_EJProbe/
-docs/_*.json
-docs/_classify_*
-*.sqlite
-*.db
-
-# Python
+.cursor/
+**/__pycache__/
 *.pyc
-__pycache__/
-.venv/
-
-# Build-Ausgaben (Release-ZIPs gehoeren ins GitHub-Release, nicht ins Repo)
-dist/
-release/
+_tmp*
+**/_tmp*
 *.zip
-
-# Editor / System
-.vscode/
-.idea/
 Thumbs.db
-Desktop.ini
 .DS_Store

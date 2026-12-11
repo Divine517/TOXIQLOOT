@@ -1,0 +1,51 @@
+-- Spyglass MIT, Karl-HeinzSchneider, Commit ac2d0d8cea8d13452c0104b59cb2b03fc6b6be73.
+-- Uebernommen aus Spyglass/db/generated/crafting/poisons.lua. Namen, Quoten und Quellen stehen so in der Quelle.
+-- Gegenstandsname und Icon im Spiel kommen vom Client, nicht aus dieser Datei.
+local _, ns = ...
+ns.Add({
+  id = "poisons",
+  category = "crafting",
+  name = "Poisons",
+  nameDe = "Gifte",
+  nameDeProof = "https://www.wowhead.com/forever/de/skill=40",
+  icon = "Interface\\Icons\\Ability_Poisons",
+  proof = "spyglass:ac2d0d8cea8d",
+  groups = {
+    {
+      id = "poisons-cat-2734",
+      name = "Poisons",
+      nameDe = "Gifte",
+      nameDeProof = "https://www.wowhead.com/forever/de/skill=40",
+      order = 0,
+      kind = "list",
+      items = {
+        { itemId = 3775, sourceName = "Crippling Poison", spell = 3420, minSkill = 1, yellow = 125, green = 150, grey = 175, reagents = { { itemId = 2930, count = 1 }, { itemId = 3371, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 6947, sourceName = "Instant Poison", source = "Automatisch", spell = 8681, minSkill = 1, yellow = 125, green = 150, grey = 175, reagents = { { itemId = 2928, count = 1 }, { itemId = 3371, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 5237, sourceName = "Mind-numbing Poison", spell = 5763, minSkill = 1, yellow = 150, green = 175, grey = 200, reagents = { { itemId = 2928, count = 1 }, { itemId = 2930, count = 1 }, { itemId = 3371, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 6949, sourceName = "Instant Poison II", spell = 8687, minSkill = 1, yellow = 165, green = 190, grey = 215, reagents = { { itemId = 2928, count = 3 }, { itemId = 3372, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 5530, sourceName = "Blinding Powder", spell = 6510, minSkill = 1, yellow = 170, green = 195, grey = 220, reagents = { { itemId = 3818, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 2892, sourceName = "Deadly Poison", spell = 2835, minSkill = 1, yellow = 175, green = 200, grey = 225, reagents = { { itemId = 5173, count = 1 }, { itemId = 3372, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 10918, sourceName = "Wound Poison", spell = 13220, minSkill = 1, yellow = 185, green = 210, grey = 235, reagents = { { itemId = 2930, count = 1 }, { itemId = 5173, count = 1 }, { itemId = 3372, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 6950, sourceName = "Instant Poison III", spell = 8691, minSkill = 1, yellow = 205, green = 230, grey = 255, reagents = { { itemId = 8924, count = 1 }, { itemId = 3372, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 2893, sourceName = "Deadly Poison II", spell = 2837, minSkill = 1, yellow = 215, green = 240, grey = 265, reagents = { { itemId = 5173, count = 2 }, { itemId = 3372, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 6951, sourceName = "Mind-numbing Poison II", spell = 8694, minSkill = 1, yellow = 215, green = 240, grey = 265, reagents = { { itemId = 2928, count = 4 }, { itemId = 2930, count = 4 }, { itemId = 3372, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 10920, sourceName = "Wound Poison II", spell = 13228, minSkill = 1, yellow = 225, green = 250, grey = 275, reagents = { { itemId = 2930, count = 1 }, { itemId = 5173, count = 2 }, { itemId = 3372, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 8926, sourceName = "Instant Poison IV", spell = 11341, minSkill = 1, yellow = 245, green = 270, grey = 295, reagents = { { itemId = 8924, count = 2 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 8984, sourceName = "Deadly Poison III", spell = 11357, minSkill = 1, yellow = 255, green = 280, grey = 305, reagents = { { itemId = 5173, count = 3 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 10921, sourceName = "Wound Poison III", spell = 13229, minSkill = 1, yellow = 265, green = 290, grey = 315, reagents = { { itemId = 8923, count = 1 }, { itemId = 5173, count = 2 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 3776, sourceName = "Crippling Poison II", spell = 3421, minSkill = 1, yellow = 275, green = 300, grey = 325, reagents = { { itemId = 8923, count = 3 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 8927, sourceName = "Instant Poison V", spell = 11342, minSkill = 1, yellow = 285, green = 310, grey = 335, reagents = { { itemId = 8924, count = 3 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 9186, sourceName = "Mind-numbing Poison III", spell = 11400, minSkill = 1, yellow = 285, green = 310, grey = 335, reagents = { { itemId = 8924, count = 2 }, { itemId = 8923, count = 2 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 8985, sourceName = "Deadly Poison IV", spell = 11358, minSkill = 1, yellow = 295, green = 320, grey = 345, reagents = { { itemId = 5173, count = 5 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 226374, sourceName = "Occult Poison I", spell = 458822, minSkill = 1, yellow = 295, green = 320, grey = 345, reagents = { { itemId = 5173, count = 5 }, { itemId = 8925, count = 1 }, { itemId = 8923, count = 5 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 20844, sourceName = "Deadly Poison V", spell = 25347, minSkill = 1, yellow = 300, green = 325, grey = 350, reagents = { { itemId = 5173, count = 7 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 217345, sourceName = "Sebacious Poison", spell = 439500, minSkill = 1, yellow = 300, green = 325, grey = 350, reagents = { { itemId = 8923, count = 4 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 217347, sourceName = "Atrophic Poison", spell = 439503, minSkill = 1, yellow = 300, green = 325, grey = 350, reagents = { { itemId = 8924, count = 7 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 217346, sourceName = "Numbing Poison", spell = 439505, minSkill = 1, yellow = 300, green = 325, grey = 350, reagents = { { itemId = 8924, count = 3 }, { itemId = 8925, count = 1 }, { itemId = 8923, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 234444, sourceName = "Occult Poison II", spell = 1214168, minSkill = 1, yellow = 300, green = 325, grey = 350, reagents = { { itemId = 5173, count = 7 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 10922, sourceName = "Wound Poison IV", spell = 13230, minSkill = 1, yellow = 305, green = 330, grey = 355, reagents = { { itemId = 8923, count = 2 }, { itemId = 5173, count = 2 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+        { itemId = 8928, sourceName = "Instant Poison VI", spell = 11343, minSkill = 1, yellow = 325, green = 350, grey = 375, reagents = { { itemId = 8924, count = 4 }, { itemId = 8925, count = 1 } }, proof = "spyglass:ac2d0d8cea8d:1.60.1.71139" },
+      },
+    },
+  },
+})

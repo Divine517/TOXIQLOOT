@@ -1,0 +1,99 @@
+## Interface: 16001
+## Title: |cff33ff99TOXIQ|rLOOT
+## Title-deDE: |cff33ff99TOXIQ|rLOOT
+## Notes: Guild TOXIQ loot browser for WoW Forever.
+## Notes-deDE: Loot-Nachschlagewerk der Gilde TOXIQ fuer WoW Forever.
+## Author: Divine517
+## Version: 0.2.33
+## SavedVariables: ToxiqLootDB
+## IconTexture: Interface\AddOns\ToxiqLoot\Media\TOXIQLOOT_Icon
+## X-License: GPL-2.0-only
+## X-Category: Loot
+## X-Data-Attribution: Spyglass MIT, Karl-HeinzSchneider, commit ac2d0d8cea8d13452c0104b59cb2b03fc6b6be73.
+
+Core\Init.lua
+Data\Dungeons\2921-Naxxramas.lua
+Data\Dungeons\2720-The-Searing-Basin.lua
+Data\Dungeons\389-Ragefire-Chasm.lua
+Data\Dungeons\3065-The-Hall-of-Thanes.lua
+Data\Dungeons\2999-Ruins-of-Lordaeron.lua
+Data\Dungeons\43-Wailing-Caverns.lua
+Data\Dungeons\36-Deadmines.lua
+Data\Dungeons\33-Shadowfang-Keep.lua
+Data\Dungeons\48-Blackfathom-Deeps.lua
+Data\Dungeons\34-Stormwind-Stockade.lua
+Data\Dungeons\2998-Excavation-Site-Wetlands.lua
+Data\Dungeons\2959-City-of-Dalaran.lua
+Data\Dungeons\90-Gnomeregan.lua
+Data\Dungeons\47-Razorfen-Kraul.lua
+Data\Dungeons\18901-Scarlet-Monastery-Graveyard.lua
+Data\Dungeons\18902-Scarlet-Monastery-Library.lua
+Data\Dungeons\2970-The-Drowned-City.lua
+Data\Dungeons\18903-Scarlet-Monastery-Armory.lua
+Data\Dungeons\129-Razorfen-Downs.lua
+Data\Dungeons\18904-Scarlet-Monastery-Cathedral.lua
+Data\Dungeons\3039-Krol-dok-Stronghold.lua
+Data\Dungeons\70-Uldaman.lua
+Data\Dungeons\209-Zul-Farrak.lua
+Data\Dungeons\349-Maraudon.lua
+Data\Dungeons\2994-Alcaz-Prison.lua
+Data\Dungeons\329-Stratholme.lua
+Data\Dungeons\109-Sunken-Temple.lua
+Data\Dungeons\230-Blackrock-Depths.lua
+Data\Dungeons\42901-Dire-Maul-East.lua
+Data\Dungeons\2974-Blackmaw-Hold.lua
+Data\Dungeons\22901-Blackrock-Spire-Lower.lua
+Data\Dungeons\42903-Dire-Maul-North.lua
+Data\Dungeons\42902-Dire-Maul-West.lua
+Data\Dungeons\289-Scholomance.lua
+Data\Dungeons\3001-The-Shaper-s-Terrace.lua
+Data\Dungeons\22902-Blackrock-Spire-Upper.lua
+Data\Raids\249-Onyxia-s-Lair.lua
+Data\Raids\16871-The-Barrow-Deeps.lua
+Data\Raids\16597-Hyjal-Summit.lua
+Data\Crafting\alchemy-Alchemy.lua
+Data\Crafting\blacksmithing-Blacksmithing.lua
+Data\Crafting\comprehension-Comprehension.lua
+Data\Crafting\cooking-Cooking.lua
+Data\Crafting\enchanting-Enchanting.lua
+Data\Crafting\engineering-Engineering.lua
+Data\Crafting\first_aid-First-Aid.lua
+Data\Crafting\fishing-Fishing.lua
+Data\Crafting\herbalism-Herbalism.lua
+Data\Crafting\leatherworking-Leatherworking.lua
+Data\Crafting\mining-Mining.lua
+Data\Crafting\poisons-Poisons.lua
+Data\Crafting\skinning-Skinning.lua
+Data\Crafting\tailoring-Tailoring.lua
+Data\PvP\alterac_valley-Alterac-Valley.lua
+Data\PvP\arathi_basin-Arathi-Basin.lua
+Data\PvP\darkspear_islands-Darkspear-Islands.lua
+Data\PvP\honor_gear-Honor-Gear.lua
+Data\PvP\warsong_gulch-Warsong-Gulch.lua
+Data\Reputation\azeroth_commerce_authority-Azeroth-Commerce-Authority.lua
+Data\Reputation\barkskin_burrow-Barkskin-Burrow.lua
+Data\Reputation\booty_bay-Booty-Bay.lua
+Data\Reputation\brotherhood_of_the_horse-Brotherhood-of-the-Horse.lua
+Data\Reputation\cenarion_circle-Cenarion-Circle.lua
+Data\Reputation\cenarion_scouts-Cenarion-Scouts.lua
+Data\Reputation\darkspear_raiders-Darkspear-Raiders.lua
+Data\Reputation\everlook-Everlook.lua
+Data\Reputation\gadgetzan-Gadgetzan.lua
+Data\Reputation\guardians_of_hyjal-Guardians-of-Hyjal.lua
+Data\Reputation\high_order-High-Order.lua
+Data\Reputation\kirin_tor-Kirin-Tor.lua
+Data\Reputation\nightclaw_druids-Nightclaw-Druids.lua
+Data\Reputation\powderfuse-Powderfuse.lua
+Data\Reputation\ratchet-Ratchet.lua
+Data\Reputation\the_watchers-The-Watchers.lua
+Data\Reputation\theramore_expeditionary_force-Theramore-Expeditionary-Force.lua
+Data\Reputation\timbermaw_hold-Timbermaw-Hold.lua
+Data\Collections\mounts-Mounts.lua
+Data\Collections\tarnished_undermine_real-Tarnished-Undermine-Real.lua
+Data\Collections\toys-Toys.lua
+Data\Icons.lua
+Data\Sources.lua
+UI\Theme.lua
+UI\Main.lua
+Core\Slash.lua
+Core\Minimap.lua
