@@ -24,7 +24,8 @@ local QUALITY = {
   [6] = { 0.90, 0.80, 0.50 },
   [7] = { 0.00, 0.80, 1.00 },
 }
-local ROW_H = 36
+local ROW_H = 40
+local BOSS_ROW_H = 56
 local frame
 local tabs = {}
 local pools = { entries = {}, groups = {}, items = {} }
@@ -37,6 +38,17 @@ local state = {
   offG = 0,
   offI = 0,
 }
+
+local function themeName()
+  if ns.db and ns.db.theme == "warm" then
+    return "warm"
+  end
+  return "cool"
+end
+
+local function applyTheme()
+  T.Apply(themeName())
+end
 
 local function asText(value)
   if value == nil then
@@ -83,9 +95,11 @@ local TEXT = {
     containedIn = "Enthalten in: %s", fishedIn = "Geangelt in: %s", stock = "Vorrat %s",
     source = "Herkunft", recipe = "Rezept", cost = "Preis",
     noLoot = "%s  -  keine Beute", emptyLoot = "Keine Beute", lockedLoot = "Noch gesperrt",
-    search = "Name oder ID", places = "Orte",
+    search = "Gegenstand, Boss oder Rezept suchen...", places = "Orte",
     classMine = "Klasse", classAll = "Alle", fav = "Favoriten",
     copper = "k",
+    chanceOf = "Chance: %s", repOf = "Ruf: %s", bossOf = "Boss: %s",
+    themeCool = "K\195\188hl", themeWarm = "Warm",
   },
   en = {
     dungeons = "Dungeons", raids = "Raids", crafting = "Professions",
@@ -101,9 +115,11 @@ local TEXT = {
     containedIn = "Contained in: %s", fishedIn = "Fished in: %s", stock = "Stock %s",
     source = "Source", recipe = "Recipe", cost = "Cost",
     noLoot = "%s  -  no loot", emptyLoot = "No loot", lockedLoot = "Locked",
-    search = "Name or ID", places = "Places",
+    search = "Search item, boss or recipe...", places = "Places",
     classMine = "Class", classAll = "All", fav = "Favorites",
     copper = "c",
+    chanceOf = "Chance: %s", repOf = "Rep: %s", bossOf = "Boss: %s",
+    themeCool = "Cool", themeWarm = "Warm",
   },
 }
 
@@ -535,7 +551,7 @@ local function money(copper)
   return rest .. tr("copper")
 end
 
-local function itemSub(item)
+local function itemSub(item, group)
   local bits = {}
   if type(item.slot) == "string" and item.slot ~= "" then
     if type(item.type) == "string" and item.type ~= "" then
@@ -544,15 +560,21 @@ local function itemSub(item)
       bits[#bits + 1] = slotText(item.slot, SLOT_EN)
     end
   end
+  if group and favOn() then
+    local boss = groupTitle(group)
+    if boss ~= "" then
+      bits[#bits + 1] = tr("bossOf", boss)
+    end
+  end
   if type(item.chance) == "number" then
     local pct = item.chance
     if pct <= 1 then
       pct = pct * 100
     end
-    bits[#bits + 1] = string.format("%.1f%%", pct)
+    bits[#bits + 1] = tr("chanceOf", string.format("%.1f%%", pct))
   end
   if type(item.standing) == "string" and item.standing ~= "" then
-    bits[#bits + 1] = standingText(item.standing)
+    bits[#bits + 1] = tr("repOf", standingText(item.standing))
   end
   if type(item.side) == "string" and item.side ~= "" then
     bits[#bits + 1] = sideText(item.side)
@@ -584,7 +606,7 @@ local function itemSub(item)
       end
     end
   end
-  return table.concat(bits, "  ")
+  return table.concat(bits, "  \194\183  ")
 end
 
 local function groupTitle(group)
@@ -701,6 +723,8 @@ local function askPortraitAgain(npcId)
 end
 
 local function setRowTexture(texture, path)
+  -- SetPortraitTextureFromCreatureDisplayID klebt sonst auf der gepoolten Zeile.
+  pcall(texture.SetTexture, texture, nil)
   local ok = pcall(texture.SetTexture, texture, path or QUESTION)
   if not ok then
     pcall(texture.SetTexture, texture, QUESTION)
@@ -712,6 +736,15 @@ end
 local function paintGroupFace(texture, group, entry)
   if type(group.icon) == "string" and group.icon ~= "" then
     setRowTexture(texture, group.icon)
+    return
+  end
+  -- Trash / Rezepte / Sets: Raid-Icon, kein Boss-Portrait.
+  if group.kind ~= "boss" then
+    if entry and type(entry.icon) == "string" and entry.icon ~= "" then
+      setRowTexture(texture, entry.icon)
+      return
+    end
+    setRowTexture(texture, QUESTION)
     return
   end
   if groupLocked(group) then
@@ -728,6 +761,7 @@ local function paintGroupFace(texture, group, entry)
     displayId = resolveDisplayId(npcId)
   end
   if type(displayId) == "number" and displayId > 0 and type(SetPortraitTextureFromCreatureDisplayID) == "function" then
+    pcall(texture.SetTexture, texture, nil)
     local ok = pcall(SetPortraitTextureFromCreatureDisplayID, texture, displayId)
     if ok then
       texture:SetTexCoord(0.06, 0.94, 0.06, 0.94)
@@ -810,7 +844,7 @@ local function queryHitsGroup(group, entry, query)
   if query == "" then
     return true
   end
-  if fold(asText(group.name) .. " " .. asText(group.nameDe) .. " " .. asText(group.npc)):find(query, 1, true) then
+  if fold(asText(group.name) .. " " .. asText(group.nameDe) .. " " .. asText(group.setName) .. " " .. asText(group.npc)):find(query, 1, true) then
     return true
   end
   for _, item in ipairs(group.items or {}) do
@@ -1011,6 +1045,8 @@ local function collectFavItems(query)
       for _, item in ipairs(group.items or {}) do
         if type(item.itemId) == "number" and isFav(item.itemId) and passFilters(item) then
           if query == "" or queryHitsItem(item, group, entry, query) then
+            -- Soft link for detail line only; catalog rows stay unchanged.
+            item._favGroup = group
             list[#list + 1] = item
           end
         end
@@ -1036,7 +1072,15 @@ local function visibleItems(entry, group)
     end
   end
   if entry.category == "raids" then
-    return gearSections(list)
+    local rows = gearSections(list)
+    if type(group.setName) == "string" and group.setName ~= "" and #rows > 0 then
+      local out = { { header = group.setName } }
+      for _, row in ipairs(rows) do
+        out[#out + 1] = row
+      end
+      return out
+    end
+    return rows
   end
   if entry.category == "crafting" then
     return sortByCraftSkill(list)
@@ -1057,25 +1101,22 @@ local function categoryShowsNavIcons()
   return cat ~= "dungeons" and cat ~= "raids"
 end
 
-local function setRowIconShown(row, shown)
+local function setRowIconShown(row, shown, iconSize, textLeft)
+  iconSize = iconSize or 24
+  textLeft = textLeft or (shown and 36 or 8)
+  row.icon:SetSize(iconSize, iconSize)
   if shown then
     row.icon:Show()
-    row.name:ClearAllPoints()
-    row.name:SetPoint("TOPLEFT", 36, -3)
-    row.name:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
-    row.sub:ClearAllPoints()
-    row.sub:SetPoint("BOTTOMLEFT", 36, 3)
-    row.sub:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
   else
     row.icon:SetTexture(nil)
     row.icon:Hide()
-    row.name:ClearAllPoints()
-    row.name:SetPoint("TOPLEFT", 8, -3)
-    row.name:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
-    row.sub:ClearAllPoints()
-    row.sub:SetPoint("BOTTOMLEFT", 8, 3)
-    row.sub:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
   end
+  row.name:ClearAllPoints()
+  row.name:SetPoint("TOPLEFT", textLeft, -4)
+  row.name:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
+  row.sub:ClearAllPoints()
+  row.sub:SetPoint("BOTTOMLEFT", textLeft, 4)
+  row.sub:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
 end
 
 local function showTip(owner, item)
@@ -1094,7 +1135,7 @@ local function showTip(owner, item)
       GameTooltip:AddLine(tr("spell", item.spell), 0.8, 0.8, 0.8)
     end
   end
-  local sub = itemSub(item)
+  local sub = itemSub(item, item._favGroup)
   if sub ~= "" then
     GameTooltip:AddLine(sub, 0.75, 0.78, 0.82, true)
   end
@@ -1145,7 +1186,7 @@ local function ensureRow(pool, parent, index)
   row:SetBackdropColor(0, 0, 0, 0)
   row.icon = row:CreateTexture(nil, "ARTWORK")
   row.icon:SetSize(24, 24)
-  row.icon:SetPoint("LEFT", 6, 0)
+  row.icon:SetPoint("LEFT", 8, 0)
   row.star = CreateFrame("Button", nil, row)
   row.star:SetSize(18, 18)
   row.star:SetPoint("RIGHT", -4, 0)
@@ -1153,12 +1194,12 @@ local function ensureRow(pool, parent, index)
   row.star:SetText("|cff666666*|r")
   row.star:Hide()
   row.name = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  row.name:SetPoint("TOPLEFT", 36, -3)
+  row.name:SetPoint("TOPLEFT", 36, -4)
   row.name:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
   row.name:SetJustifyH("LEFT")
   row.name:SetWordWrap(false)
   row.sub = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  row.sub:SetPoint("BOTTOMLEFT", 36, 3)
+  row.sub:SetPoint("BOTTOMLEFT", 36, 4)
   row.sub:SetPoint("RIGHT", row.star, "LEFT", -4, 0)
   row.sub:SetJustifyH("LEFT")
   row.sub:SetWordWrap(false)
@@ -1170,7 +1211,7 @@ local function ensureRow(pool, parent, index)
   end)
   row:SetScript("OnLeave", function(self)
     if self.selected then
-      self:SetBackdropColor(T.SELECTED[1], T.SELECTED[2], T.SELECTED[3], T.SELECTED[4])
+      self:SetBackdropColor(T.SELECTED[1], T.SELECTED[2], T.SELECTED[3], T.SELECTED[4] or 0.14)
     else
       self:SetBackdropColor(0, 0, 0, 0)
     end
@@ -1180,16 +1221,18 @@ local function ensureRow(pool, parent, index)
   return row
 end
 
-local function slotsFor(box)
+local function slotsFor(box, rowH)
+  rowH = rowH or ROW_H
   local height = box:GetHeight() - 32
-  if height < ROW_H then
+  if height < rowH then
     return 1
   end
-  return math.floor(height / ROW_H)
+  return math.floor(height / rowH)
 end
 
-local function fill(pool, box, rows, offset, selectedId, bind)
-  local slots = slotsFor(box)
+local function fill(pool, box, rows, offset, selectedId, bind, rowH)
+  rowH = rowH or ROW_H
+  local slots = slotsFor(box, rowH)
   local maxOff = math.max(0, #rows - slots)
   if offset > maxOff then
     offset = maxOff
@@ -1202,8 +1245,9 @@ local function fill(pool, box, rows, offset, selectedId, bind)
     local data = rows[offset + index]
     row:ClearAllPoints()
     if index <= slots and data then
-      row:SetPoint("TOPLEFT", 4, -28 - (index - 1) * ROW_H)
-      row:SetPoint("TOPRIGHT", -8, -28 - (index - 1) * ROW_H)
+      row:SetHeight(rowH - 4)
+      row:SetPoint("TOPLEFT", 4, -28 - (index - 1) * rowH)
+      row:SetPoint("TOPRIGHT", -8, -28 - (index - 1) * rowH)
       bind(row, data, selectedId)
       row:Show()
     else
@@ -1213,6 +1257,50 @@ local function fill(pool, box, rows, offset, selectedId, bind)
     end
   end
   return offset
+end
+
+local function bossCardMode()
+  return state.category == "dungeons" or state.category == "raids"
+end
+
+local function repaintChrome()
+  if not frame then
+    return
+  end
+  applyTheme()
+  T.Paint(frame, T.WINDOW, 0.97)
+  if frame.entries then
+    T.Paint(frame.entries, T.TRACK, 0.95)
+    T.Color(frame.entryTitle, T.TITLE)
+  end
+  if frame.groups then
+    T.Paint(frame.groups, T.TRACK, 0.9)
+    T.Color(frame.groupTitle, T.TITLE)
+  end
+  if frame.items then
+    T.Paint(frame.items, T.CARD, 0.92)
+    T.Color(frame.itemTitle, T.TITLE)
+  end
+  if frame.search then
+    T.Paint(frame.search, T.SURFACE, 1)
+  end
+  if frame.classBtn then
+    T.Paint(frame.classBtn, T.SURFACE, 1)
+  end
+  if frame.favBtn then
+    T.Paint(frame.favBtn, T.SURFACE, 1)
+  end
+  if frame.langBtn then
+    T.Paint(frame.langBtn, T.SURFACE, 1)
+  end
+  if frame.themeBtn then
+    T.Paint(frame.themeBtn, T.SURFACE, 1)
+    frame.themeBtn.text:SetText(themeName() == "cool" and tr("themeCool") or tr("themeWarm"))
+    T.Color(frame.themeBtn.text, T.ACCENT)
+  end
+  if frame.closeBtn then
+    T.Paint(frame.closeBtn, T.SURFACE, 1)
+  end
 end
 
 local detail
@@ -1821,17 +1909,23 @@ function UI:Refresh()
     end)
   end)
 
+  local groupRowH = bossCardMode() and BOSS_ROW_H or ROW_H
   state.offG = fill(pools.groups, frame.groups, groups, state.offG, state.group, function(row, data, selected)
     row.selected = data.id == selected
     row.item = nil
     if row.star then
       row.star:Hide()
     end
-    row:SetBackdropColor(T.SELECTED[1], T.SELECTED[2], T.SELECTED[3], row.selected and T.SELECTED[4] or 0)
+    row:SetBackdropColor(T.SELECTED[1], T.SELECTED[2], T.SELECTED[3], row.selected and (T.SELECTED[4] or 0.14) or 0)
     local muted = groupEmpty(data) or groupLocked(data)
-    setRowIconShown(row, navIcons)
-    if navIcons then
+    if bossCardMode() then
+      setRowIconShown(row, true, 40, 56)
       paintGroupFace(row.icon, data, entry)
+    else
+      setRowIconShown(row, navIcons)
+      if navIcons then
+        paintGroupFace(row.icon, data, entry)
+      end
     end
     row.name:SetText(groupTitle(data))
     T.Color(row.name, muted and T.DIM or T.TEXT)
@@ -1845,7 +1939,7 @@ function UI:Refresh()
       state.offI = 0
       UI:Refresh()
     end)
-  end)
+  end, groupRowH)
 
   if #items == 0 and group and groupLocked(group) and not favOn() then
     items = { { header = tr("lockedLoot") } }
@@ -1872,12 +1966,12 @@ function UI:Refresh()
       return
     end
     row.item = data
-    setRowIconShown(row, true)
+    setRowIconShown(row, true, 28, 42)
     paintIcon(row.icon, rowIcon(data))
     row.name:SetFontObject(GameFontHighlightSmall)
     row.name:SetText(itemTitle(data))
     T.Color(row.name, itemColor(data.itemId))
-    row.sub:SetText(itemSub(data))
+    row.sub:SetText(itemSub(data, favOn() and data._favGroup or group))
     T.Color(row.sub, T.DIM)
     if row.star then
       row.star:Show()
@@ -1901,6 +1995,7 @@ function UI:Create()
   if frame then
     return frame
   end
+  applyTheme()
   local point, x, y = "CENTER", 0, 0
   local anchors = {
     CENTER = true, TOP = true, BOTTOM = true, LEFT = true, RIGHT = true,
@@ -1918,7 +2013,7 @@ function UI:Create()
 
   frame = CreateFrame("Frame", "ToxiqLootFrame", UIParent, "BackdropTemplate")
   frame:SetFrameStrata("HIGH")
-  frame:SetSize(1100, 680)
+  frame:SetSize(1100, 700)
   frame:SetPoint(point, UIParent, point, x, y)
   frame:SetMovable(true)
   frame:SetClampedToScreen(true)
@@ -1965,16 +2060,19 @@ function UI:Create()
   close:SetScript("OnClick", function()
     frame:Hide()
   end)
+  frame.closeBtn = close
 
+  -- Suche dominant unter dem Titel
   local search = CreateFrame("EditBox", nil, frame, "BackdropTemplate")
-  search:SetSize(240, 26)
-  search:SetPoint("TOPRIGHT", -46, -48)
+  search:SetHeight(30)
+  search:SetPoint("TOPLEFT", 12, -48)
+  search:SetPoint("TOPRIGHT", -12, -48)
   search:SetAutoFocus(false)
-  search:SetFontObject(GameFontHighlightSmall)
-  search:SetTextInsets(8, 8, 0, 0)
+  search:SetFontObject(GameFontHighlight)
+  search:SetTextInsets(10, 10, 0, 0)
   T.Paint(search, T.SURFACE, 1)
-  search.placeholder = search:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  search.placeholder:SetPoint("LEFT", 8, 0)
+  search.placeholder = search:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  search.placeholder:SetPoint("LEFT", 10, 0)
   search.placeholder:SetText(tr("search"))
   T.Color(search.placeholder, T.DIM)
   search:SetScript("OnEscapePressed", function(self)
@@ -1986,10 +2084,34 @@ function UI:Create()
     state.offE, state.offG, state.offI = 0, 0, 0
     UI:Refresh()
   end)
+  frame.search = search
 
-  local lang = CreateFrame("Button", nil, frame, "BackdropTemplate")
+  -- Duenne Filterleiste: Tabs links, Klasse/Favoriten/Theme/Sprache rechts
+  local filterBar = CreateFrame("Frame", nil, frame)
+  filterBar:SetPoint("TOPLEFT", 12, -86)
+  filterBar:SetPoint("TOPRIGHT", -12, -86)
+  filterBar:SetHeight(28)
+
+  local themeBtn = CreateFrame("Button", nil, filterBar, "BackdropTemplate")
+  themeBtn:SetSize(52, 26)
+  themeBtn:SetPoint("RIGHT", 0, 0)
+  T.Paint(themeBtn, T.SURFACE, 1)
+  themeBtn.text = themeBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  themeBtn.text:SetPoint("CENTER")
+  themeBtn.text:SetText(themeName() == "cool" and tr("themeCool") or tr("themeWarm"))
+  T.Color(themeBtn.text, T.ACCENT)
+  themeBtn:SetScript("OnClick", function()
+    if ns.db then
+      ns.db.theme = themeName() == "cool" and "warm" or "cool"
+    end
+    repaintChrome()
+    UI:Refresh()
+  end)
+  frame.themeBtn = themeBtn
+
+  local lang = CreateFrame("Button", nil, filterBar, "BackdropTemplate")
   lang:SetSize(40, 26)
-  lang:SetPoint("RIGHT", search, "LEFT", -8, 0)
+  lang:SetPoint("RIGHT", themeBtn, "LEFT", -6, 0)
   T.Paint(lang, T.SURFACE, 1)
   lang.text = lang:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   lang.text:SetPoint("CENTER")
@@ -2005,10 +2127,11 @@ function UI:Create()
     frame.relabel()
     UI:Refresh()
   end)
+  frame.langBtn = lang
 
-  local favBtn = CreateFrame("Button", nil, frame, "BackdropTemplate")
+  local favBtn = CreateFrame("Button", nil, filterBar, "BackdropTemplate")
   favBtn:SetSize(72, 26)
-  favBtn:SetPoint("RIGHT", lang, "LEFT", -8, 0)
+  favBtn:SetPoint("RIGHT", lang, "LEFT", -6, 0)
   T.Paint(favBtn, T.SURFACE, 1)
   favBtn.text = favBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   favBtn.text:SetPoint("CENTER")
@@ -2022,9 +2145,9 @@ function UI:Create()
   end)
   frame.favBtn = favBtn
 
-  local classBtn = CreateFrame("Button", nil, frame, "BackdropTemplate")
+  local classBtn = CreateFrame("Button", nil, filterBar, "BackdropTemplate")
   classBtn:SetSize(56, 26)
-  classBtn:SetPoint("RIGHT", favBtn, "LEFT", -8, 0)
+  classBtn:SetPoint("RIGHT", favBtn, "LEFT", -6, 0)
   T.Paint(classBtn, T.SURFACE, 1)
   classBtn.text = classBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   classBtn.text:SetPoint("CENTER")
@@ -2039,8 +2162,8 @@ function UI:Create()
   end)
   frame.classBtn = classBtn
 
-  local tabBar = CreateFrame("Frame", nil, frame)
-  tabBar:SetPoint("TOPLEFT", 12, -46)
+  local tabBar = CreateFrame("Frame", nil, filterBar)
+  tabBar:SetPoint("TOPLEFT", 0, 0)
   tabBar:SetPoint("RIGHT", classBtn, "LEFT", -8, 0)
   tabBar:SetHeight(28)
   for _, cat in ipairs(CATEGORIES) do
@@ -2068,6 +2191,7 @@ function UI:Create()
     search.placeholder:SetText(tr("search"))
     favBtn.text:SetText(tr("fav"))
     classBtn.text:SetText(classFilterOn() and tr("classMine") or tr("classAll"))
+    themeBtn.text:SetText(themeName() == "cool" and tr("themeCool") or tr("themeWarm"))
     if frame.placesLabel then
       frame.placesLabel:SetText(tr("places"))
     end
@@ -2085,7 +2209,7 @@ function UI:Create()
   frame.relabel()
 
   local entries = CreateFrame("Frame", nil, frame, "BackdropTemplate")
-  entries:SetPoint("TOPLEFT", 12, -84)
+  entries:SetPoint("TOPLEFT", 12, -122)
   entries:SetPoint("BOTTOMLEFT", 12, 12)
   entries:SetWidth(250)
   T.Paint(entries, T.TRACK, 0.95)
@@ -2114,7 +2238,7 @@ function UI:Create()
   local items = CreateFrame("Frame", nil, frame, "BackdropTemplate")
   items:SetPoint("TOPLEFT", groups, "TOPRIGHT", 8, 0)
   items:SetPoint("BOTTOMRIGHT", -12, 12)
-  T.Paint(items, T.CARD, 0.8)
+  T.Paint(items, T.CARD, 0.92)
   items.title = items:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   items.title:SetPoint("TOPLEFT", 8, -8)
   items.title:SetPoint("TOPRIGHT", -8, -8)
@@ -2150,6 +2274,7 @@ function UI:Create()
   end)
 
   frame:SetScript("OnShow", function()
+    repaintChrome()
     UI:Refresh()
   end)
   frame:SetScript("OnHide", function()
