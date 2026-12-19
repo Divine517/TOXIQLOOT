@@ -14,7 +14,7 @@ ns.Add({
     {
       id = "249790",
       name = "Bandalar",
-      nameDe = "Bandalar, H\195\188ter des Gipfels",
+      nameDe = "Bandalar",
       nameDeProof = "https://nether.wowhead.com/forever/tooltip/achievement/62034?locale=3",
       order = 1000,
       kind = "boss",
@@ -121,7 +121,7 @@ ns.Add({
     {
       id = "253861",
       name = "Elder Minderel",
-      nameDe = "Die Wiederherstellung von Ala'ro",
+      nameDe = "\195\132ltester Minderel",
       nameDeProof = "https://nether.wowhead.com/forever/tooltip/achievement/62034?locale=3",
       order = 9000,
       kind = "boss",
@@ -144,6 +144,7 @@ ns.Add({
         { itemId = 278480, chance = 0.1111, slot = "F\195\188\195\159e", type = "Leder", sourceName = "[Foreststalker Treads]", proof = "https://www.wowhead.com/forever/de/npc=253861" },
         { itemId = 278316, slot = "F\195\188\195\159e", type = "Platte", sourceName = "[Froststride Sabatons]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278323, slot = "Hals", sourceName = "[Great Bear's Mark]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 278223, chance = 0.0979, slot = "Waffenhand", type = "Dolch", sourceName = "[Fang of the Forlorn]", proof = "https://www.wowhead.com/forever/de/npc=253861" },
       },
     },
     {
@@ -153,6 +154,7 @@ ns.Add({
       nameDeProof = "https://nether.wowhead.com/forever/tooltip/achievement/62034?locale=3",
       order = 11000,
       kind = "boss",
+      npc = 250083,
       items = {
         { itemId = 278407, chance = 0.6, slot = "H\195\164nde", type = "Stoff", sourceName = "[Gloves of Flourishing Grace]", proof = "https://www.wowhead.com/forever/de/npc=250085" },
         { itemId = 279488, chance = 0.5, slot = "Beine", type = "Leder", sourceName = "[Nightsaber Leggings]", proof = "https://www.wowhead.com/forever/de/npc=250083" },
@@ -166,6 +168,7 @@ ns.Add({
         { itemId = 278455, slot = "F\195\188\195\159e", type = "Stoff", sourceName = "[Footwraps of Serenity]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278506, slot = "Finger", sourceName = "[Ring of Root and Star]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278408, slot = "Beine", type = "Leder", sourceName = "[Chaps of Faded Reverie]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 278458, slot = "Handgelenke", type = "Kette", sourceName = "[Bracers of Natural Order]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
       },
     },
     {
@@ -188,6 +191,16 @@ ns.Add({
         { itemId = 280213, slot = "Finger", sourceName = "[Darkened Apotheosis Signet]", proof = "https://www.wowhead.com/forever/de/npc=256466" },
         { itemId = 278488, slot = "Kopf", type = "Leder", sourceName = "[Thaloruun, Crown of the Wild King]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278487, slot = "Schmuck", sourceName = "[Wild God's Favor]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 280205, slot = "R\195\188cken", sourceName = "[Cloak of Wild Majesty]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 280210, slot = "Brust", type = "Kette", sourceName = "[Ritualforged Breastplate]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 280211, slot = "Handgelenke", type = "Platte", sourceName = "[Bracers of Borrowed Power]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 280209, slot = "H\195\164nde", type = "Leder", sourceName = "[Gloves of Stolen Divinity]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 278486, slot = "Beine", type = "Platte", sourceName = "[Mortal King Legguards]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 278478, chance = 0.1875, slot = "Zweih\195\164ndig", type = "Schwert", sourceName = "[Temerabor, Greatsword of Reckoning]", proof = "https://www.wowhead.com/forever/de/npc=250079" },
+        { itemId = 280208, chance = 0.1484, slot = "Handgelenke", type = "Stoff", sourceName = "[Bracers of the Unmade King]", proof = "https://www.wowhead.com/forever/de/npc=250079" },
+        { itemId = 280212, chance = 0.0391, slot = "Finger", sourceName = "[Band of Fallen Ambition]", proof = "https://www.wowhead.com/forever/de/npc=250079" },
+        { itemId = 278495, chance = 0.0391, slot = "Hals", sourceName = "[King's Covenant]", proof = "https://www.wowhead.com/forever/de/npc=250079" },
+        { itemId = 280603, chance = 0.0078, sourceName = "[Gray Druid Moose Mount]", proof = "https://www.wowhead.com/forever/de/npc=250079" },
       },
     },
     {
@@ -223,7 +236,7 @@ ns.Add({
     {
       id = "257638",
       name = "Sylvestris Dusksong",
-      nameDe = "Sylvestris und Sturmgeist",
+      nameDe = "Sylvestris Dusksong",
       nameDeProof = "https://nether.wowhead.com/forever/tooltip/achievement/62034?locale=3",
       order = 4000,
       kind = "boss",
@@ -281,7 +294,7 @@ ns.Add({
     {
       id = "249787",
       name = "Anara Chillwind",
-      nameDe = "Priesterin der Finsternis",
+      nameDe = "Anara Chillwind",
       nameDeProof = "https://nether.wowhead.com/forever/tooltip/achievement/62034?locale=3",
       order = 8000,
       kind = "boss",
@@ -304,6 +317,7 @@ ns.Add({
         { itemId = 278524, chance = 0.0625, slot = "Kopf", type = "Kette", sourceName = "[Moon Guard Warhelm]", proof = "https://www.wowhead.com/forever/de/npc=249787" },
         { itemId = 278308, slot = "Taille", type = "Leder", sourceName = "[Moonsplitter Cord]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278500, slot = "Brust", type = "Platte", sourceName = "[Convergence Plate]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 278540, chance = 0.0634, slot = "Wurfwaffe", type = "Wurfwaffe", sourceName = "[Starlight Throwing Knives]", proof = "https://www.wowhead.com/forever/de/npc=249787" },
       },
     },
     {
@@ -326,6 +340,7 @@ ns.Add({
         { itemId = 278502, slot = "Handgelenke", type = "Leder", sourceName = "[Stillwind's Bindings]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278411, slot = "Beine", type = "Platte", sourceName = "[Legplates of Predatory Instinct]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278224, slot = "Einh\195\164ndig", type = "Schwert", sourceName = "[Yjn'raathma, Sword of the Still Wind]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 278393, chance = 0.0852, slot = "Taille", type = "Platte", sourceName = "[Primeval Beast Girdle]", proof = "https://www.wowhead.com/forever/de/npc=250074" },
       },
     },
     {
@@ -345,6 +360,8 @@ ns.Add({
         { itemId = 278473, slot = "Handgelenke", type = "Kette", sourceName = "[Sky-Shorn Bracers]", proof = "https://www.wowhead.com/forever/de/npc=250078" },
         { itemId = 278507, slot = "Handgelenke", type = "Platte", sourceName = "[Dream Prison Shackles]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
         { itemId = 278475, slot = "Hals", sourceName = "[Gorget of Remorse]", proof = "https://www.wowhead.com/forever/de/npc=250078" },
+        { itemId = 278448, slot = "Beine", type = "Stoff", sourceName = "[Lucid Slumber Leggings]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
+        { itemId = 266151, slot = "Zweih\195\164ndig", type = "Stab", sourceName = "[Twisted Bough of the World Tree]", proof = "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair" },
       },
     },
     {
@@ -353,6 +370,7 @@ ns.Add({
       nameDe = "Trashbeute",
       order = 14000,
       kind = "list",
+      icon = "Interface\\Icons\\achievement_zone_mount-hyjal",
       items = {
         { itemId = 279515, slot = "Kopf", type = "Kette", sourceName = "[Howling Peak Helm]", proof = "https://www.wowhead.com/forever/de/item=279515" },
         { itemId = 279514, slot = "Taille", type = "Leder", sourceName = "[Springtide Sash]", proof = "https://www.wowhead.com/forever/de/item=279514" },
@@ -369,6 +387,7 @@ ns.Add({
       nameDe = "Rezepte & Muster",
       order = 15000,
       kind = "list",
+      icon = "Interface\\Icons\\achievement_zone_mount-hyjal",
       items = {
         { itemId = 279300, sourceName = "[Formula: Idol of the Ursine Twins]", proof = "https://www.wowhead.com/forever/de/item=279300" },
         { itemId = 279302, sourceName = "Muster: Halsband des Gesetzlosen", proof = "https://www.wowhead.com/forever/de/item=279302" },
@@ -382,6 +401,7 @@ ns.Add({
       nameDe = "Sets",
       order = 16000,
       kind = "list",
+      icon = "Interface\\Icons\\achievement_zone_mount-hyjal",
       setName = "Eskhandars",
       items = {
         { itemId = 18203, chance = 0.0333, slot = "Waffenhand", type = "Faustwaffe", sourceName = "[Eskhandar's Right Claw]", proof = "https://www.wowhead.com/forever/de/npc=257638" },

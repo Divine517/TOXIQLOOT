@@ -650,10 +650,117 @@ local function rememberDisplayId(npcId, displayId)
   end
 end
 
+-- Alte Cache-Eintraege koennen vom geteilten PlayerModel falsch gewesen sein.
+local function purgePortraitCache()
+  if not ns.db or ns.db.portraitCache == 3 then
+    return
+  end
+  ns.db.displayIds = {}
+  ns.db.portraitCache = 3
+  wipe(displayCache)
+end
+
+local portraitQueue = {}
+local portraitQueued = {}
+local portraitBusy = false
+local portraitPump
+
+local function ensurePortraitModel()
+  if portraitModel then
+    return true
+  end
+  if type(CreateFrame) ~= "function" then
+    return false
+  end
+  portraitModel = CreateFrame("PlayerModel")
+  portraitModel:SetSize(1, 1)
+  portraitModel:Hide()
+  return type(portraitModel.SetCreature) == "function" and type(portraitModel.GetDisplayInfo) == "function"
+end
+
+local function portraitRefresh()
+  if UI and UI.Refresh and frame and frame:IsShown() then
+    UI:Refresh()
+  end
+end
+
+local function pumpPortraitQueue()
+  if portraitBusy then
+    return
+  end
+  local npcId = table.remove(portraitQueue, 1)
+  if not npcId then
+    return
+  end
+  portraitQueued[npcId] = nil
+  if displayCache[npcId] then
+    pumpPortraitQueue()
+    return
+  end
+  if ns.db and type(ns.db.displayIds) == "table" and type(ns.db.displayIds[npcId]) == "number" then
+    displayCache[npcId] = ns.db.displayIds[npcId]
+    portraitRefresh()
+    pumpPortraitQueue()
+    return
+  end
+  if not ensurePortraitModel() then
+    pumpPortraitQueue()
+    return
+  end
+  portraitBusy = true
+  if type(portraitModel.ClearModel) == "function" then
+    pcall(portraitModel.ClearModel, portraitModel)
+  end
+  local ok = pcall(portraitModel.SetCreature, portraitModel, npcId)
+  if not ok then
+    portraitBusy = false
+    pumpPortraitQueue()
+    return
+  end
+  if not portraitPump then
+    portraitPump = CreateFrame("Frame")
+  end
+  portraitPump.t = 0
+  portraitPump.npcId = npcId
+  portraitPump:SetScript("OnUpdate", function(self, elapsed)
+    self.t = self.t + elapsed
+    -- SetCreature liefert die DisplayID oft erst einen Frame spaeter.
+    if self.t < 0.08 then
+      return
+    end
+    self:SetScript("OnUpdate", nil)
+    local id = self.npcId
+    local displayId = portraitModel:GetDisplayInfo()
+    if type(displayId) == "number" and displayId > 0 then
+      rememberDisplayId(id, displayId)
+      portraitRefresh()
+    end
+    portraitBusy = false
+    pumpPortraitQueue()
+  end)
+end
+
+local function queuePortrait(npcId)
+  if type(npcId) ~= "number" or npcId <= 0 or portraitQueued[npcId] then
+    return
+  end
+  if displayCache[npcId] then
+    return
+  end
+  if ns.db and type(ns.db.displayIds) == "table" and type(ns.db.displayIds[npcId]) == "number" then
+    displayCache[npcId] = ns.db.displayIds[npcId]
+    return
+  end
+  portraitQueued[npcId] = true
+  portraitQueue[#portraitQueue + 1] = npcId
+  pumpPortraitQueue()
+end
+
 local function resolveDisplayId(npcId)
   if type(npcId) ~= "number" or npcId <= 0 then
     return
   end
+  purgePortraitCache()
   if displayCache[npcId] then
     return displayCache[npcId]
   end
@@ -661,70 +768,18 @@ local function resolveDisplayId(npcId)
     displayCache[npcId] = ns.db.displayIds[npcId]
     return displayCache[npcId]
   end
-  if type(CreateFrame) ~= "function" then
-    return
-  end
-  if not portraitModel then
-    portraitModel = CreateFrame("PlayerModel")
-    portraitModel:SetSize(1, 1)
-    portraitModel:Hide()
-  end
-  if type(portraitModel.SetCreature) ~= "function" or type(portraitModel.GetDisplayInfo) ~= "function" then
-    return
-  end
-  local ok = pcall(portraitModel.SetCreature, portraitModel, npcId)
-  if not ok then
-    return
-  end
-  local displayId = portraitModel:GetDisplayInfo()
-  if type(displayId) == "number" and displayId > 0 then
-    rememberDisplayId(npcId, displayId)
-    return displayId
-  end
+  queuePortrait(npcId)
 end
 
-local portraitRetry
-local portraitWant = {}
-
 local function askPortraitAgain(npcId)
-  if type(npcId) ~= "number" then
-    return
-  end
-  portraitWant[npcId] = true
-  if portraitRetry then
-    return
-  end
-  portraitRetry = CreateFrame("Frame")
-  portraitRetry.t = 0
-  portraitRetry:SetScript("OnUpdate", function(self, elapsed)
-    self.t = self.t + elapsed
-    if self.t < 0.2 then
-      return
-    end
-    self.t = 0
-    local again = false
-    local got = false
-    for id in pairs(portraitWant) do
-      if resolveDisplayId(id) then
-        portraitWant[id] = nil
-        got = true
-      else
-        again = true
-      end
-    end
-    if got and UI and UI.Refresh and frame and frame:IsShown() then
-      UI:Refresh()
-    end
-    if not again then
-      self:SetScript("OnUpdate", nil)
-      portraitRetry = nil
-    end
-  end)
+  queuePortrait(npcId)
 end
 
 local function setRowTexture(texture, path)
-  -- SetPortraitTextureFromCreatureDisplayID klebt sonst auf der gepoolten Zeile.
-  pcall(texture.SetTexture, texture, nil)
+  -- Portrait-API klebt auf gepoolten Zeilen: Flat-Tex erzwingen, dann Zielpfad.
+  texture:SetTexCoord(0, 1, 0, 1)
+  pcall(texture.SetTexture, texture, "Interface\\Buttons\\WHITE8x8")
+  pcall(texture.SetTexture, texture, QUESTION)
   local ok = pcall(texture.SetTexture, texture, path or QUESTION)
   if not ok then
     pcall(texture.SetTexture, texture, QUESTION)
@@ -732,7 +787,7 @@ local function setRowTexture(texture, path)
   texture:SetTexCoord(0, 1, 0, 1)
 end
 
--- Boss face from the client for the NPC. Never the first loot icon.
+-- Boss: Target-Portrait (DisplayID). Trash/Rezepte/Sets: Raid-Icon. Nie Beute-Icon.
 local function paintGroupFace(texture, group, entry)
   if type(group.icon) == "string" and group.icon ~= "" then
     setRowTexture(texture, group.icon)
@@ -761,7 +816,7 @@ local function paintGroupFace(texture, group, entry)
     displayId = resolveDisplayId(npcId)
   end
   if type(displayId) == "number" and displayId > 0 and type(SetPortraitTextureFromCreatureDisplayID) == "function" then
-    pcall(texture.SetTexture, texture, nil)
+    pcall(texture.SetTexture, texture, QUESTION)
     local ok = pcall(SetPortraitTextureFromCreatureDisplayID, texture, displayId)
     if ok then
       texture:SetTexCoord(0.06, 0.94, 0.06, 0.94)
@@ -770,11 +825,8 @@ local function paintGroupFace(texture, group, entry)
   elseif npcId then
     askPortraitAgain(npcId)
   end
-  if entry and type(entry.icon) == "string" and entry.icon ~= "" then
-    setRowTexture(texture, entry.icon)
-    return
-  end
-  setRowTexture(texture, QUESTION)
+  -- Nicht aufs Raid-Icon fallen: sonst sehen mehrere Bosse gleich aus.
+  setRowTexture(texture, "Interface\\TargetingFrame\\UI-TargetingFrame-Skull")
 end
 
 local function groupSub(group)
@@ -1007,15 +1059,15 @@ local function gearSections(items)
 end
 
 local function craftSkill(item)
-  -- Prefer orange/learn skill, then minSkill, then yellow band.
+  -- Same number the row shows: learn skill, otherwise the yellow band.
   if type(item.skill) == "number" then
     return item.skill
   end
-  if type(item.minSkill) == "number" then
-    return item.minSkill
-  end
   if type(item.yellow) == "number" then
     return item.yellow
+  end
+  if type(item.minSkill) == "number" then
+    return item.minSkill
   end
   return 0
 end

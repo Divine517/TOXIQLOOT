@@ -12,6 +12,6 @@ Then `/reload`.
 
 ## Version
 
-**1.1.2** — new ToxiqLoot codebase (folder name `ToxiqLoot`).
+**1.1.4** — new ToxiqLoot codebase (folder name `ToxiqLoot`).
 
 If you still have the old `TOXIQLOOT` folder from 1.1.1, remove it after installing this build.

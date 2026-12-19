@@ -26,7 +26,7 @@ function ns:CreateMinimap()
   button:SetFrameLevel(8)
   button:RegisterForClicks("LeftButtonUp")
   button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
-  button:SetNormalTexture("Interface\\Icons\\INV_Misc_Book_09")
+  button:SetNormalTexture("Interface\\AddOns\\ToxiqLoot\\Media\\TOXIQLOOT_Icon")
   button:SetScript("OnClick", function()
     GameTooltip:Hide()
     if ns.UI then

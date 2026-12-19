@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 ns.rows = {}
-ns.version = "1.1.3"
+ns.version = "1.1.4"
 
 function ns.Add(entry)
   if type(entry) == "table" and type(entry.id) == "string" then
